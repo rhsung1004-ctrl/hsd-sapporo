@@ -1,10 +1,10 @@
-// Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹 앱)에 나오는 firebaseConfig 값을 아래에 그대로 옮겨 적어 줘.
-// 이 값들은 비밀번호가 아니라 앱 주소 같은 거라서 공개돼도 괜찮아. (누가 쓸 수 있는지는 firestore.rules가 정해)
+// Firebase 웹 앱 설정 (hsd-sapporo 프로젝트). 비밀번호가 아니라 앱 주소 같은 값이라 공개돼도 괜찮아.
+// 누가 읽고 쓸 수 있는지는 Firestore 규칙(firestore.rules)이 정해.
 window.HSD_FIREBASE = {
-  apiKey: "여기에_apiKey_붙여넣기",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDm_rvTJpht6u8B1mmd4hu6Z4kjdvsL_YE",
+  authDomain: "hsd-sapporo.firebaseapp.com",
+  projectId: "hsd-sapporo",
+  storageBucket: "hsd-sapporo.firebasestorage.app",
+  messagingSenderId: "902917149283",
+  appId: "1:902917149283:web:cbb1c5d5ed9039e7789e56"
 };
