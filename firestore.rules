@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 한쑥단 삿포로 투어 데이터만 허용. 링크를 아는 사람은 누구나 보고 쓸 수 있어.
+    // 2027년 4월 30일이 지나면 쓰기가 막히고 읽기만 돼. 더 쓰고 싶으면 날짜를 바꿔서 다시 게시해 줘.
+    match /trips/hsd2027/{col}/{id} {
+      allow read: if col in ['settings', 'votes', 'picks', 'expenses', 'checks'];
+      allow delete: if col in ['votes', 'picks', 'expenses', 'checks']
+        && request.time < timestamp.date(2027, 4, 30);
+      allow create, update: if col in ['settings', 'votes', 'picks', 'expenses', 'checks']
+        && request.time < timestamp.date(2027, 4, 30)
+        && request.resource.data.keys().size() <= 10;
+    }
+  }
+}
