@@ -178,6 +178,55 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(max-width:350px){.stays{grid-template-columns:minmax(0,1fr)}}
 .stay h3{word-break:keep-all}
 </style>
+<style>
+.emo{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,var(--g1,#00798C),var(--g2,#132F46))}
+.stack .emo{position:relative;inset:auto;display:inline-grid;width:38px;height:38px;border-radius:50%;font-size:19px;margin-left:-10px;box-shadow:0 0 0 2px var(--card)}
+.wxg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wd{display:grid;justify-items:center;gap:1px;padding:10px 2px;border-radius:16px;background:var(--soft);text-align:center;text-decoration:none}
+.wd small{font-size:12.5px;font-weight:800;color:var(--mute)}
+.wd .we{font-size:24px;line-height:1.25}
+.wd b{font-family:var(--disp);font-weight:400;font-size:18px;color:var(--ink);line-height:1.1}
+.wd .lo{font-size:13px;color:var(--teal);font-weight:800}
+.wd .sn{font-size:11.5px;color:var(--mute);font-weight:700;min-height:15px}
+.wd.today{background:var(--deep)}.wd.today small,.wd.today b,.wd.today .lo,.wd.today .sn{color:#fff}
+.wd.none .we{opacity:.35}
+.clim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clim div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.clim span{display:block;font-size:13px;font-weight:800;color:var(--mute)}
+.clim b{font-family:var(--disp);font-weight:400;font-size:32px;color:var(--ink);line-height:1.15}
+.clim .c2 b{color:var(--teal)}
+.wxp{margin:12px 0 0;color:var(--ink);font-weight:500}
+.jumps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:4px 16px 6px}
+.jumps::-webkit-scrollbar{display:none}
+.jumps button{flex:none;min-height:40px;padding:0 15px;border-radius:99px;border:0;background:var(--card);box-shadow:var(--sh);font-weight:800;color:var(--ink);font-size:14px}
+#v-prep .pgrp,#p-list{scroll-margin-top:84px}
+.addr{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.addr:first-child{padding-top:4px}.addr:last-child{border-bottom:0;padding-bottom:4px}
+.addr .w{font-size:12.5px;font-weight:800;color:var(--teal)}
+.addr h3{font-size:19px;margin:0}
+.addr .ja{font-size:17px;font-weight:700;color:var(--ink);line-height:1.5;margin:0}
+.addr .nt2{font-size:14px;margin:0}
+.addr .row{display:flex;flex-wrap:wrap;gap:6px}
+.chipb{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:13.5px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.chipb .i{width:15px;height:15px;color:var(--red)}
+.chipb.pri{background:var(--deep);color:#fff}.chipb.pri .i{color:#fff}
+.tg{font-size:13px;font-weight:900;color:var(--red);margin:16px 0 2px}
+.tg:first-child{margin-top:4px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--ink);cursor:pointer;font:inherit}
+.tk:last-of-type{border-bottom:0}
+.tk .ja{font-size:17px;font-weight:700;line-height:1.4}
+.tk .rd{font-size:13px;color:var(--teal);font-weight:800}
+.tk .ko{font-size:13.5px;color:var(--mute)}
+.tk .big{grid-column:2;grid-row:1/4;font-size:12.5px;font-weight:800;color:var(--teal);background:var(--tealbg);border-radius:99px;padding:6px 11px;white-space:nowrap}
+.say{position:fixed;inset:0;z-index:60;background:#fff;color:#111;display:grid;place-items:center;align-content:center;padding:24px;text-align:center;cursor:pointer}
+.say-ja{font-size:clamp(30px,9vw,54px);font-weight:800;line-height:1.35;margin:0;color:#111;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans KR",sans-serif}
+.say>div{max-width:100%}
+.say-ja,.addr .ja,.tk .ja{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.say-ja,.addr .ja{white-space:pre-line}
+.say-rd{font-size:18px;color:#00798C;font-weight:800;margin:20px 0 0}
+.say-ko{font-size:16px;color:#555;margin:6px 0 0}
+.say-h{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:13px;color:#888;margin:0}
+</style>
 <section id="v-home">
   <div class="hero"><div class="ph"><img src="img/cover.jpg" alt="눈 덮인 삿포로 시계탑과 TV타워, 오타루 운하, 수프카레를 그린 한빛쑥쑥단 삿포로 투어 표지" width="1000" height="563"><div class="snow" aria-hidden="true"></div></div></div>
   <div class="wrap">
@@ -209,6 +258,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div class="sec">
       <div class="sh"><h2>6일 한눈에</h2><span style="display:flex;gap:6px"><button class="nb" type="button" data-act="slide" data-t="h-days" data-d="-1" aria-label="이전 날"><svg class="i" aria-hidden="true"><use href="#i-chevl"/></svg></button><button class="nb" type="button" data-act="slide" data-t="h-days" data-d="1" aria-label="다음 날"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button></span></div>
       <div class="car" id="h-days" tabindex="0" aria-label="날짜별 일정"></div>
+    </div>
+
+    <div class="sec" id="h-wx-sec">
+      <div class="sh"><h2 id="h-wx-h">삿포로 날씨</h2></div>
+      <div class="card" id="h-wx"></div>
     </div>
 
     <div class="sec">
@@ -522,6 +576,7 @@ legend{font-size:13px;font-weight:800;color:var(--mute);padding:0;margin-bottom:
 <section id="v-prep" hidden>
   <div class="wrap">
     <div class="vhead"><h1>준비</h1><p>예약할 곳과 챙길 것. 한 사람이 체크하면 다 같이 보여.</p></div>
+    <div class="jumps" role="group" aria-label="바로 가기"><button type="button" data-act="jump" data-t="p-list">체크리스트</button><button type="button" data-act="jump" data-t="p-addr-sec">숙소 주소</button><button type="button" data-act="jump" data-t="p-talk-sec">일본어 한마디</button><button type="button" data-act="jump" data-t="p-sos-sec">비상 연락처</button></div>
     <div id="p-list"></div>
     <div class="pgrp">
       <div class="pgh"><h2>우리끼리 추가</h2></div>
@@ -530,7 +585,17 @@ legend{font-size:13px;font-weight:800;color:var(--mute);padding:0;margin-bottom:
         <form class="add" id="p-add" autocomplete="off"><input id="prep-new" data-keep maxlength="60" placeholder="예: 삼각대 챙기기" aria-label="추가할 항목"><button class="btn" type="submit">추가</button></form>
       </div>
     </div>
-    <div class="pgrp">
+    <div class="pgrp" id="p-addr-sec">
+      <div class="pgh"><h2>숙소 주소</h2></div>
+      <div class="card" id="p-addr"></div>
+      <p class="small">택시 기사님께는 '크게 보기'를 눌러 보여 줘. 렌터카 내비에는 전화번호나 주소를 넣으면 돼.</p>
+    </div>
+    <div class="pgrp" id="p-talk-sec">
+      <div class="pgh"><h2>일본어 한마디</h2></div>
+      <div class="card" id="p-talk"></div>
+      <p class="small">문장을 누르면 화면 가득 크게 보여. 직원분께 그대로 보여 주면 돼.</p>
+    </div>
+    <div class="pgrp" id="p-sos-sec">
       <div class="pgh"><h2>비상 연락처</h2></div>
       <div class="card sos">
         <div class="so big"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>경찰</b><small>한국어 통역 가능</small></span><a href="tel:110">110</a></div>
@@ -543,6 +608,7 @@ legend{font-size:13px;font-weight:800;color:var(--mute);padding:0;margin-bottom:
     </div>
   </div>
 </section>
+<div class="say" id="say" hidden role="dialog" aria-modal="true" aria-label="크게 보기" data-act="sayx"><div><p class="say-ja" id="say-ja" lang="ja"></p><p class="say-rd" id="say-rd"></p><p class="say-ko" id="say-ko"></p></div><p class="say-h">아무 데나 누르면 닫혀요</p></div>
 </main>
 
 <style>
@@ -642,17 +708,17 @@ const DAYS=[
   tip:'썰매를 고르면 1시간만 타자. 공방은 13시대로 예약하면 차로 돌아올 시간도 충분해.',note:'덴구야마를 고르면 운하 근처에서 주차한 차를 찾아 산 아래로 약 5km 이동해. 공방은 사카이마치에 있으니 주차한 곳에 차를 두고 걸어가자. 복귀 시간은 도로 사정에 따라 바뀔 수 있어.'},
  {n:4,date:'2월 4일 목요일',sd:'2.4',wd:'목',title:'삿포로로 숙소 옮기는 날',img:'d4',alt:'마루야마에서 바라본 겨울 삿포로 시내',dist:'숙소끼리 바로 가면 34.4km야. 오전에 들르는 곳에 따라 거리는 달라져.',stay:'삿포로',sum:'온천, 튜브, 스포챠 중 한 곳 들렀다가 시내에서 차 반납',
   plan:[['09:30','에니와에서 체크아웃하고 다섯 명 짐 싣기'],['10:30','한 군데 들르기. 튜브나 스포챠는 10시 반, 온천은 11시 입장',null,['d4-act'],BY('d4-act',{onsen:['에스콘필드 온천 입장. 그라운드 보면서 온천','tower eleven onsen & sauna エスコンフィールドHOKKAIDO','11:00'],takino:['다키노 스노월드에서 튜브 썰매','滝野すずらん丘陵公園 東口駐車場'],spocha:['시로이시 스포챠에서 탁구·당구·다트','ラウンドワンスタジアム 札幌・白石本通店']})],['12:15','마루야마로 출발. 눈이 많이 오면 조금 일찍 나가자'],['13:30','마루야마에서 점심 먹고 저녁거리 포장','マルヤマクラス 札幌',['d4-lunch','d4-take'],c=>{const l={sushizen:['스시젠 본점에서 초밥','すし善 本店 円山'],ureshi:['마루야마 嬉에서 라멘','札幌 円山 嬉 大通西23丁目']}[c('d4-lunch')],t={tsubomi:'저녁에 먹을 초밥',arinko:'저녁에 먹을 주먹밥'}[c('d4-take')];return(l||t)&&[(l?l[0]:'마루야마에서 점심')+' 먹고 '+(t||'저녁거리')+' 포장',l?l[1]:undefined]}],['15:00','레스텔 마루 체크인하고 방에 캐리어 올려두기','LESTEL MARU 札幌'],['16:30','운전자는 주유 후 시내 반납, 나머지 넷은 장보기']],
-  tip:'귀중품은 각자 챙기고 짐은 밖에서 안 보이게 두자. 반납 시간은 지점 예약 후 확정!',note:'주유와 반납 지점까지의 이동 시간을 고려해 점심이 늦어지면 포장으로 바꾸자. 주차한 차에 여권, 현금, 전자기기는 남겨두지 말자.'},
+  tip:'귀중품은 각자 챙기고 짐은 밖에서 안 보이게 두자. 반납 시간은 지점 예약 후 확정!',note:'주유와 반납 지점까지의 이동 시간을 고려해 점심이 늦어지면 포장으로 바꾸자. 주차한 차에 여권, 현금, 전자기기는 남겨두지 말자. 레스텔 마루는 무인 호텔이라 태블릿으로 체크인하고 비밀번호로 드나들어.'},
  {n:5,date:'2월 5일 금요일',sd:'2.5',wd:'금',title:'오도리 눈축제와 쇼핑',img:'d5',alt:'다누키코지 상점가',dist:'삿포로 눈축제는 2027년 2월 4일부터 11일까지야.',stay:'삿포로',sum:'빙어낚시나 볼링 한 판, 오도리 눈축제와 쇼핑',
   vary:'d5-act',labels:{fish:'빙어낚시',bowl:'볼링'},
   plans:{
-   fish:[['07:40','숙소 출발. 8시 30분에 삿포로역 북쪽 로손 앞 집합','ローソン 札幌北8条西店 札幌市北区',['d5-act']],['08:45','송영차 타고 바라토강으로. 12시 15분에 삿포로역 복귀'],['13:00','오도리 근처에서 점심 먹고 14시부터 눈조각 구경','大通公園 札幌',['d5-lunch'],c=>{const l=D5L[c('d5-lunch')];return l&&[l[0]+' 먹고 14시부터 눈조각 구경',l[1]]}],['15:30','다누키코지에서 기념품 쇼핑','狸小路商店街 札幌'],['16:15','오도리역에 모여서 17시쯤 숙소로','大通駅 札幌']],
-   bowl:[['09:00','숙소 출발. 니시11초메역에서 내려 TV타워까지 걷기','西11丁目駅 札幌',['d5-act']],['11:30','스스키노에서 수프카레나 미소라멘으로 점심',null,['d5-lunch'],c=>{const l=D5L[c('d5-lunch')];return l&&['점심은 '+l[0],l[1]]}],['13:00','라운드원에서 볼링 치고 14시 30분부터 다누키코지 쇼핑','ラウンドワン 札幌すすきの店'],['16:15','오도리역에 모여서 17시쯤 숙소로','大通駅 札幌']]},
+   fish:[['07:40','숙소 출발. 8시 30분에 삿포로역 북쪽 로손 앞 집합','ローソン 札幌北8条西店 札幌市北区',['d5-act']],['08:45','송영차 타고 바라토강으로. 12시 15분에 삿포로역 복귀'],['13:00','오도리 근처에서 점심 먹고 14시부터 눈조각 구경','大通公園 札幌',['d5-lunch'],c=>{const l=D5L[c('d5-lunch')];return l&&[l[0]+' 먹고 14시부터 눈조각 구경',l[1]]}],['15:30','다누키코지에서 기념품 쇼핑','狸小路商店街 札幌'],['16:15','오도리역에 모여서 17시쯤 숙소로','大通駅 札幌'],['18:00','마지막 밤. 징기스칸, 야경, 숙소 파티 중에 투표로',null,['d5-dinner'],BY('d5-dinner',{beer:['택시 타고 삿포로 맥주원에서 징기스칸','サッポロビール園 札幌市東区北7条東9丁目2-10'],moiwa:['숙소에서 저녁 먹고 모이와야마 로프웨이로 야경 보기','札幌もいわ山ロープウェイ 山麓駅'],home:['장 봐 온 걸로 숙소에서 마지막 밤 파티','LESTEL MARU 札幌']})]],
+   bowl:[['09:00','숙소 출발. 니시11초메역에서 내려 TV타워까지 걷기','西11丁目駅 札幌',['d5-act']],['11:30','스스키노에서 수프카레나 미소라멘으로 점심',null,['d5-lunch'],c=>{const l=D5L[c('d5-lunch')];return l&&['점심은 '+l[0],l[1]]}],['13:00','라운드원에서 볼링 치고 14시 30분부터 다누키코지 쇼핑','ラウンドワン 札幌すすきの店'],['16:15','오도리역에 모여서 17시쯤 숙소로','大通駅 札幌'],['18:00','마지막 밤. 징기스칸, 야경, 숙소 파티 중에 투표로',null,['d5-dinner'],BY('d5-dinner',{beer:['택시 타고 삿포로 맥주원에서 징기스칸','サッポロビール園 札幌市東区北7条東9丁目2-10'],moiwa:['숙소에서 저녁 먹고 모이와야마 로프웨이로 야경 보기','札幌もいわ山ロープウェイ 山麓駅'],home:['장 봐 온 걸로 숙소에서 마지막 밤 파티','LESTEL MARU 札幌']})]]},
   segnote:'낚시가 얼음 상태 때문에 취소되면 오전에 눈축제를 보고 오후에 볼링 치자.',
   tip:'어느 쪽이든 16시 15분에 오도리역에 모이자.',note:'8시 30분은 일행끼리 모이는 시각이고, 8시 45분에 오전 투어가 시작해. 로손은 JR 삿포로역 북쪽 출구에서 걸어서 약 3분. 돌아오는 길에 차가 막히면 쇼핑 시간을 줄이자.'},
  {n:6,date:'2월 6일 토요일',sd:'2.6',wd:'토',title:'오후 1시 20분 비행기로 귀국',img:'d6',alt:'신치토세공항을 이륙하는 항공기',dist:'공항 도착 목표는 오전 10시 30분. 출발까지 2시간 50분 여유.',stay:'귀국',sum:'10시 30분 공항 도착, 13시 20분 한국행',
-  plan:[['08:45','레스텔 마루 체크아웃하고 마루야마코엔역으로'],['09:00','신삿포로행 지하철 타기'],['09:35','신삿포로역에서 JR 공항행 열차로 갈아타기','JR 新札幌駅'],['10:30','신치토세공항 도착, 국제선 3층으로 이동','新千歳空港 国際線 ターミナル 3F'],['10:45','짐 부치고 보안 검색과 출국 심사'],['11:45','시간 남으면 점심 먹고, 12시 30분까지 탑승구로',null,['d6-meal'],BY('d6-meal',{miso:['홋카이도 미소 키친에서 점심 먹고, 12시 30분까지 탑승구로','新千歳空港 北海道味噌キッチン'],suzuhana:['스즈하나에서 점심 먹고, 12시 30분까지 탑승구로','新千歳空港 北の味覚 すず花 国際線ゲート店'],ichigen:['이치겐 라멘은 수속 전에 국내선에서! 12시 30분까지 탑승구로','新千歳空港 えびそば一幻'],shirakaba:['시라카바 산소 라멘은 수속 전에 국내선에서! 12시 30분까지 탑승구로','新千歳空港 白樺山荘']})],['13:20','한국행 출발']],
-  tip:'공항까지 한 명에 1,270엔 (지하철 330엔, JR 940엔).',note:'출발 전날 폭설 예보와 JR 운행 상황을 확인하고, 탑승권에 적힌 시각을 우선하자.'}
+  plan:[['08:45','레스텔 마루 체크아웃하고 마루야마코엔역으로'],['09:00','신삿포로행 지하철 타기'],['09:35','신삿포로역에서 JR 공항행 열차로 갈아타기','JR 新札幌駅'],['10:30','신치토세공항 도착, 국제선 3층으로 이동','新千歳空港 国際線 ターミナル 3F'],['10:45','면세품 있으면 짐 부치기 전에 면세 단말기에서 여권 확인. 그다음 짐 부치고 보안 검색과 출국 심사'],['11:45','시간 남으면 점심 먹고, 12시 30분까지 탑승구로',null,['d6-meal'],BY('d6-meal',{miso:['홋카이도 미소 키친에서 점심 먹고, 12시 30분까지 탑승구로','新千歳空港 北海道味噌キッチン'],suzuhana:['스즈하나에서 점심 먹고, 12시 30분까지 탑승구로','新千歳空港 北の味覚 すず花 国際線ゲート店'],ichigen:['이치겐 라멘은 수속 전에 국내선에서! 12시 30분까지 탑승구로','新千歳空港 えびそば一幻'],shirakaba:['시라카바 산소 라멘은 수속 전에 국내선에서! 12시 30분까지 탑승구로','新千歳空港 白樺山荘']})],['13:20','한국행 출발']],
+  tip:'공항까지 한 명에 1,270엔 (지하철 330엔, JR 940엔).',note:'출발 전날 폭설 예보와 JR 운행 상황을 확인하고, 탑승권에 적힌 시각을 우선하자. 면세로 산 물건은 부치는 짐에 넣기 전에 공항 면세 단말기에서 확인받아야 환급돼.'}
 ];
 
 const POLLS=[
@@ -692,6 +758,10 @@ const POLLS=[
   {id:'suage',n:'스아게 플러스',h:'꼬치 수프카레',d:['닭고기와 채소를 꼬치로.','11시 반부터 현장 대기.'],img:'d5-suage',q:'Soup Curry Suage+ 札幌'},
   {id:'keyaki',n:'게야키 본점',h:'삿포로 미소라멘',d:['채소를 수북하게 올린 라멘.','카레보다 면이 당기는 날.'],img:'d5-keyaki',q:'けやき すすきの本店'},
   {id:'kinotoya',n:'키노토야 오도리점',h:'과일 오믈렛 파르페',d:['폭신한 시트에 과일과 크림.','쇼핑 끝나고 오도리역 근처에서.'],img:'d5-kinotoya',q:'きのとや 大通公園店'}]},
+ {id:'d5-dinner',day:5,label:'금요일 18:00 · 마지막 밤',short:'금요일 밤',q:'마지막 밤은 어떻게 보낼까?',sub:'17시쯤 숙소에 들렀다가 다시 나가거나, 그냥 숙소에서 놀아도 돼.',foot:'다음 날 8시 45분에 체크아웃하니까 너무 늦지 않게!',opts:[
+  {id:'beer',n:'삿포로 맥주원 징기스칸',emo:'🐑',g:['#8E3B2E','#3B1E16'],m:'11:30~21:00 · 마지막 주문 20:40',d:['빨간 벽돌 건물에서 양고기를 구워 먹는 삿포로 대표 메뉴야.','저녁 평균 1인 3,500엔 정도, 카드 결제 돼.','전화 예약 0570-098-346 (10~21시).'],q:'サッポロビール園 札幌市東区北7条東9丁目2-10',cost:0,cn:'식비라 합계에서 빠짐'},
+  {id:'moiwa',n:'모이와야마 야경',emo:'🌃',g:['#1D3A6B','#0B1426'],m:'왕복 1인 2,100엔 · 올라가는 막차 21:30',d:['해발 531m 전망대에서 삿포로 시내 야경을 내려다보자.','로프웨이랑 미니 케이블카를 갈아타고 올라가. 겨울엔 11시~22시 운행.','저녁은 숙소에서 먹고 가자. 날씨가 나쁘면 운행을 쉴 수 있어.'],q:'札幌もいわ山ロープウェイ 山麓駅',cost:10500,cn:'로프웨이·케이블카 왕복'},
+  {id:'home',n:'숙소에서 마지막 밤 파티',emo:'🍻',g:['#C27A12','#5A3708'],m:'마트·편의점에서 장 봐서',d:['먹고 싶은 걸 각자 사 와서 다 같이 나눠 먹자.','다음 날 아침이 이르니 짐 싸면서 쉬기 좋아.'],q:'LESTEL MARU 札幌',cost:0}]},
  {id:'d6-meal',day:6,label:'토요일 · 공항',q:'비행기 타기 전 마지막 한 끼',sub:'13시 20분 출발이니까 짐부터 부치고, 출국 심사 끝나면 국제선 두 곳 중에서 고르자.',foot:'국내선 라멘집 두 곳은 공항에 일찍 도착해서 국제선 수속 전 여유가 있을 때만!',opts:[
   {id:'miso',n:'홋카이도 미소 키친',m:'국제선 3층 출국장',h:'돼지고기덮밥이나 돈가스 카레',d:['밥이 당기면 여기.'],img:'d6-miso',q:'新千歳空港 北海道味噌キッチン'},
   {id:'suzuhana',n:'스즈하나',m:'국제선 3층 출국장',h:'해산물 요리와 도시락',d:['간단히 먹고 싶을 때.'],img:'d6-suzuhana',q:'新千歳空港 北の味覚 すず花 国際線ゲート店'},
@@ -707,12 +777,18 @@ const PREP=[
   {id:'r-fish',t:'빙어낚시 예약 확정받기',d:'예약이 확정돼야 출발해.',link:['예약 안내','https://h-takarajima.com/programs/385909/'],cond:['d5-act','fish','빙어낚시 고르면']},
   {id:'r-masa',t:'마사즈시 젠안 다섯 자리 예약',d:'다 같이 앉으려면 미리 예약하자.',cond:['d3-lunch','masa','마사즈시 고르면']},
   {id:'r-aoki',t:'돈카츠 아오키 다섯 자리 예약 문의',d:'주차 공간이 있고 다섯 자리 예약도 문의할 수 있어.',cond:['d2-lunch','aoki','아오키 고르면']},
+  {id:'r-vjw',t:'Visit Japan Web 등록하고 QR 받아 두기',d:'입국 심사와 세관 신고에 쓸 QR을 미리 받아 두면 공항에서 빨라. 한국어로 쓸 수 있으니 각자 폰에 등록해 두자.',link:['Visit Japan Web','https://www.vjw.digital.go.jp/']},
+  {id:'r-etc',t:'렌터카에 ETC 카드도 같이 빌리기',d:'ETC 카드가 있으면 고속도로 요금소를 멈추지 않고 지나가. 외국인용 홋카이도 고속도로 패스(HEP)는 렌터카 기간 전체로 사야 해서 2.1~2.4면 4일 7,700엔(일반 차). 고속도로를 많이 안 타면 그냥 내는 게 싸니까 업체에 통행료를 물어보고 정하자.'},
+  {id:'r-beer',t:'삿포로 맥주원 다섯 자리 예약',d:'전화 예약 0570-098-346, 10시~21시.',cond:['d5-dinner','beer','맥주원 고르면']},
+  {id:'r-ins',t:'여행자 보험 들기',d:'눈길에서 넘어지거나 아플 때 병원비 걱정을 덜자.'},
+  {id:'r-data',t:'데이터(eSIM·로밍) 준비',d:'지도, 번역, 이 앱 모두 인터넷이 필요해. 운전하는 날엔 내비 보는 사람 폰이 꼭 터져야 해.'},
   {id:'r-house',t:'Folks House에 밤 10시쯤 도착한다고 연락',d:'늦은 입실이 어렵다면 먼저 체크인하고 저녁을 먹자.'},
   {id:'r-car',t:'렌터카 마지막 셔틀 시간과 겨울용 타이어 확인',d:'첫날 19시 30분쯤 영업소 도착 예정.'},
   {id:'r-return',t:'렌터카 시내 반납 지점과 시간 확정',d:'목요일 16시 30분 반납 목표.'},
   {id:'r-hours',t:'식당 영업시간 한 번 더 확인',d:'영업시간과 메뉴는 바뀔 수 있어.'}]},
  {g:'여행 중 확인',items:[
   {id:'r-kart',t:'화요일 아침, 카트 운영 여부 확인',d:'눈 상태에 따라 취소될 수 있어. 못 타면 10시 반에 출발.',cond:['d2-act','kart','카트 고르면']},
+  {id:'r-taxfree',t:'면세 환급 받을 물건은 짐 부치기 전에 확인받기',d:'2026년 11월부터 면세가 환급 방식으로 바뀌었어. 같은 가게에서 하루 5,000엔(세금 빼고) 넘게 사면 일단 세금까지 내고, 출국 날 짐 부치기 전에 공항 면세 단말기에 여권을 대. 빨간색이 뜨면 세관에서 물건을 보여 줘야 해. 영수증 하나에 든 물건이 하나라도 없거나 먹고 썼으면 그 영수증은 환급이 안 돼. 환급받는 방법은 산 가게에 물어보자.'},
   {id:'r-snow',t:'금요일 밤, 폭설 예보와 JR 운행 확인',d:'탑승권에 적힌 시각을 우선하자.'}]},
  {g:'챙길 것',items:[
   {id:'p-passport',t:'여권'},
@@ -722,9 +798,30 @@ const PREP=[
   {id:'p-glove',t:'장갑 · 모자 · 두꺼운 양말'},
   {id:'p-swim',t:'수영복',d:'에스콘필드 온천 전망 구역은 수영복 필수, 대여는 별도 요금.',cond:['d4-act','onsen','온천 고르면']},
   {id:'p-shoes',t:'잘 안 미끄러지는 겨울 신발'},
-  {id:'p-batt',t:'보조배터리',d:'추우면 휴대폰 배터리가 빨리 닳아.'}]}
+  {id:'p-batt',t:'보조배터리',d:'추우면 휴대폰 배터리가 빨리 닳아.'},
+  {id:'p-kairo',t:'핫팩',d:'일본 편의점이나 드럭스토어에서도 팔아. 일본어로 카이로(カイロ).'}]}
 ];
 
+
+/* ---------- 날씨 ---------- */
+const WX_LOC=[{k:'e',n:'에니와',lat:42.89,lon:141.57},{k:'s',n:'삿포로',lat:43.06,lon:141.32}];
+const WX_FROM=Date.UTC(2027,0,17);
+/* 국토교통성 홋카이도개발국 자료(기상청 1981~2010년 평균) */
+const CLIMATE={hi:0.1,lo:-6.6};
+
+/* ---------- 숙소 주소 (택시·내비용) ---------- */
+const ADDR=[
+ {n:'에니와 Folks House',w:'2.1 월 → 2.4 목',ja:'〒061-1373\n北海道恵庭市\n恵み野西1-23-4',tel:'0123-36-3957',q:'Folks House 恵庭市恵み野西1-23-4',note:'체크인 15시부터, 체크아웃 10시까지. 주인이 위층에 살아.'},
+ {n:'삿포로 레스텔 마루',w:'2.4 목 → 2.6 토',ja:'北海道札幌市中央区\n大通西23丁目1-1',tel:'011-688-8315',q:'LESTEL MARU 札幌',note:'체크인 15시부터, 체크아웃 10시까지. 무인 호텔이라 태블릿으로 체크인하고 비밀번호로 드나들어. 마루야마코엔역 5번 출구에서 걸어서 약 5분.'}
+];
+
+/* ---------- 일본어 한마디 ---------- */
+const PHRASES=[
+ ['식당',[['5人です。','고닌데스','다섯 명이에요.'],['予約しています。','요야쿠시테이마스','예약했어요.'],['おすすめは何ですか？','오스스메와 난데스카','추천 메뉴가 뭐예요?'],['これをください。','코레오 쿠다사이','이거 주세요.'],['お会計をお願いします。','오카이케이오 오네가이시마스','계산해 주세요.'],['別々に払えますか？','베츠베츠니 하라에마스카','따로 계산할 수 있어요?'],['カードは使えますか？','카도와 츠카에마스카','카드 되나요?']]],
+ ['운전·주유',[['レギュラー満タンでお願いします。','레규라 만탄데 오네가이시마스','일반 휘발유 가득 넣어 주세요.'],['駐車場はどこですか？','츄샤조와 도코데스카','주차장이 어디예요?'],['ETCカードも借りたいです。','이티시 카도모 카리타이데스','ETC 카드도 빌리고 싶어요.'],['車を返しに来ました。','쿠루마오 카에시니 키마시타','차 반납하러 왔어요.']]],
+ ['쇼핑·관광',[['免税できますか？','멘제이 데키마스카','면세 되나요?'],['袋はいりません。','후쿠로와 이리마센','봉투는 필요 없어요.'],['写真を撮ってもらえますか？','샤신오 톳테 모라에마스카','사진 좀 찍어 주실 수 있어요?']]],
+ ['급할 때',[['助けてください。','타스케테 쿠다사이','도와주세요.'],['トイレはどこですか？','토이레와 도코데스카','화장실이 어디예요?'],['韓国語が話せる人はいますか？','칸코쿠고가 하나세루 히토와 이마스카','한국어 하는 분 있어요?'],['病院に行きたいです。','뵤인니 이키타이데스','병원에 가고 싶어요.']]]
+];
 
 /* ---------- 저장 ---------- */
 const COLS=['settings','votes','picks','expenses','checks'];
@@ -787,7 +884,43 @@ function estHTML(full){const e=estimate(),r=rate();
  return `<div class="est">${e.rows.map(x=>`<div class="er"><span><span class="k">${esc(x.k)}</span>${x.tag?`<span class="tx ${x.tag==='확정'?'ok':x.tag==='1위'?'ld':''}">${x.tag}</span>`:''}<span class="s" style="display:block">${esc(x.s)}</span></span><span class="v">${x.hi===0?'무료':rng(x.lo,x.hi,'엔')}</span><span class="bar3"><i style="width:${Math.max(x.hi?3:0,Math.round(x.hi/mx*100))}%"></i></span></div>`).join('')}</div>
  <div class="esum"><span class="muted" style="font-weight:800">다섯 명 합계</span><b>${rng(e.lo,e.hi,'엔')}</b></div><p class="small">≈ ${rng(e.lo*r/100,e.hi*r/100,'원')} · 1인 ${rng(e.lo/5,e.hi/5,'엔')}. 확정 안 된 놀거리는 1위 후보, 투표가 없으면 최저~최고로 계산해. 식비, 주차비, 유류비, 렌터카는 빠져 있어.</p>`}
 const STAY={'에니와':'에니와 Folks House에서 자요','삿포로':'삿포로 레스텔 마루에서 자요','귀국':'한국으로 돌아가는 날'};
-const thumbs=p=>`<span class="stack">${p.opts.slice(0,3).map(o=>`<img src="img/${o.img}.jpg" alt="" loading="lazy">`).join('')}</span>`;
+const optIm=(o,alt)=>o.img?`<img src="img/${o.img}.jpg" alt="${alt?esc(o.n):''}" loading="lazy">`:`<span class="emo" style="--g1:${o.g[0]};--g2:${o.g[1]}" aria-hidden="true">${o.emo}</span>`;
+const thumbs=p=>`<span class="stack">${p.opts.slice(0,3).map(o=>optIm(o)).join('')}</span>`;
+
+/* ---------- 날씨 (Open-Meteo) ---------- */
+const WX_KEY='hsd-wx';let WX=null;
+try{WX=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(x){}
+const TRIP_DATES=['2027-02-01','2027-02-02','2027-02-03','2027-02-04','2027-02-05','2027-02-06'];
+function wxOpen(){const t=jst().getTime();return t>=WX_FROM&&t<Date.UTC(2027,1,7)}
+function wxCode(c){if(c==null)return['·',''];if(c===0)return['☀️','맑음'];if(c===1)return['🌤️','대체로 맑음'];if(c===2)return['⛅','구름 조금'];if(c===3)return['☁️','흐림'];if(c===45||c===48)return['🌫️','안개'];if(c>=51&&c<=57)return['🌦️','이슬비'];if(c>=61&&c<=67)return['🌧️','비'];if(c>=71&&c<=77)return['🌨️','눈'];if(c>=80&&c<=82)return['🌦️','소나기'];if(c===85||c===86)return['🌨️','눈발'];if(c>=95)return['⛈️','뇌우'];return['☁️','']}
+function dayWx(n){if(!WX||!WX.days)return null;const d=WX.days[TRIP_DATES[n-1]];if(!d)return null;return d[n<=3?'e':'s']||null}
+const deg=v=>v==null?'–':Math.round(v)+'°';
+async function wxFetch(){
+ if(!wxOpen()||!navigator.onLine)return;
+ if(WX&&WX.at&&Date.now()-WX.at<3*36e5)return;
+ try{
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+WX_LOC.map(l=>l.lat).join(',')+'&longitude='+WX_LOC.map(l=>l.lon).join(',')+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,sunset&timezone=Asia%2FTokyo&past_days=7&forecast_days=16';
+  const r=await fetch(u);if(!r.ok)return;const j=await r.json();const arr=Array.isArray(j)?j:[j];const days={};
+  arr.forEach((loc,li)=>{const d=loc&&loc.daily,k=WX_LOC[li]&&WX_LOC[li].k;if(!d||!k)return;(d.time||[]).forEach((t,i)=>{if(TRIP_DATES.includes(t))(days[t]=days[t]||{})[k]={c:d.weather_code[i],hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],p:d.precipitation_probability_max?d.precipitation_probability_max[i]:null,sn:d.snowfall_sum?d.snowfall_sum[i]:null,ss:d.sunset?d.sunset[i]:null}})});
+  if(!Object.keys(days).length)return;
+  WX={at:Date.now(),days};try{localStorage.setItem(WX_KEY,JSON.stringify(WX))}catch(x){}
+  renderHome();if(!$('#v-plan').hidden)renderPlan();
+ }catch(x){}
+}
+function wxHome(){
+ const td=tripDay(),has=WX&&WX.days&&TRIP_DATES.some((t,i)=>dayWx(i+1));
+ if(!has)return `<div class="clim"><div><span>낮 최고</span><b>${CLIMATE.hi}°</b></div><div class="c2"><span>밤 최저</span><b>${CLIMATE.lo}°</b></div></div><p class="wxp">2월 삿포로의 평년 기온이야. 낮에도 영하로 떨어지는 날이 많고 길이 얼어 있어. ${wxOpen()?'예보를 불러오는 중이야.':'1월 17일부터는 여기에 실제 예보가 떠.'}</p><p class="small">출처: 국토교통성 홋카이도개발국 자료(기상청 1981~2010년 평균)</p>`;
+ const up=new Date(WX.at+9*36e5);
+ return `<div class="wxg">${DAYS.map(d=>{const w=dayWx(d.n);const[e,l]=wxCode(w&&w.c);return `<a class="wd${td===d.n?' today':''}${w?'':' none'}" href="#day-${d.n}" aria-label="${d.date} ${l}"><small>${d.wd}</small><span class="we">${e}</span><b>${w?deg(w.hi):'–'}</b><span class="lo">${w?deg(w.lo):''}</span><span class="sn">${w&&w.sn>=0.5?'눈 '+Math.round(w.sn)+'cm':(w&&w.p!=null?w.p+'%':'')}</span></a>`}).join('')}</div><p class="small">월~수는 에니와, 목~토는 삿포로 기준 · ${up.getUTCMonth()+1}월 ${up.getUTCDate()}일 ${String(up.getUTCHours()).padStart(2,'0')}:${String(up.getUTCMinutes()).padStart(2,'0')} 업데이트 · 날씨 정보: Open-Meteo</p>`}
+
+/* ---------- 숙소 주소 · 일본어 ---------- */
+const SAY={};
+function renderTools(){
+ $('#p-addr').innerHTML=ADDR.map((a,i)=>{SAY['a'+i]=[a.ja,a.n,'이 주소로 가 주세요. (この住所までお願いします)'];return `<div class="addr"><span class="w">${esc(a.w)}</span><h3>${esc(a.n)}</h3><p class="ja" lang="ja">${esc(a.ja)}</p><p class="nt2 muted">${esc(a.note)}</p><div class="row"><button type="button" class="chipb pri" data-act="say" data-k="a${i}">크게 보기</button><a class="chipb" href="tel:${a.tel.replace(/-/g,'')}">${I('phone')}${esc(a.tel)}</a><a class="chipb" href="${MAP(a.q)}" target="_blank" rel="noopener">${I('pin')}지도</a></div></div>`}).join('');
+ $('#p-talk').innerHTML=PHRASES.map(([g,list],gi)=>`<p class="tg">${esc(g)}</p>${list.map((x,i)=>{SAY['t'+gi+'-'+i]=x;return `<button type="button" class="tk" data-act="say" data-k="t${gi}-${i}"><span class="ja" lang="ja">${esc(x[0])}</span><span class="rd">${esc(x[1])}</span><span class="ko">${esc(x[2])}</span><span class="big">크게</span></button>`}).join('')}`).join('');
+}
+function showSay(k){const x=SAY[k];if(!x)return;$('#say-ja').textContent=x[0];$('#say-rd').textContent=x[1];$('#say-ko').textContent=x[2];$('#say').hidden=false}
+
 
 /* ---------- 그리기 ---------- */
 function renderHome(){
@@ -808,6 +941,9 @@ function renderHome(){
  const done=POLLS.filter(p=>pick(p.id)).length,open=POLLS.filter(p=>!pick(p.id)),pct=Math.round(done/POLLS.length*100);
  $('#h-vote').innerHTML=`<div class="vp"><div class="ring" style="--p:${pct}"><span>${done}<small>/${POLLS.length}</small></span></div><div><span class="vt">${open.length?'아직 '+open.length+'개 남았어':'다 정했어!'}</span><p class="muted">확정하면 일정·예산·준비물에 바로 반영돼.</p></div></div>${open.length?`<div class="plist">${open.slice(0,3).map(p=>{const s=status(p.id);return `<a class="prow" href="#vote" data-act="go-poll" data-p="${p.id}">${thumbs(p)}<span><span class="lab">${esc(p.label)}</span><span class="q">${esc(p.q)}</span><br><span class="tag ${s.c}" style="margin-top:6px">${esc(s.t)}</span></span>${I('chev')}</a>`}).join('')}</div>`:''}${named()?'':`<p class="small">먼저 위쪽 '나는 누구?'에서 다섯 명 이름을 정해 줘.</p>`}`;
  $('#h-est').innerHTML=estHTML(false);
+ $('#h-wx-sec').hidden=!td&&dd<=0;
+ $('#h-wx-h').textContent=WX&&WX.days&&DAYS.some(d=>dayWx(d.n))?'여행 날씨 예보':'2월 삿포로 날씨';
+ $('#h-wx').innerHTML=wxHome();
 }
 function itemHTML(it,cls){const[t,x,q,polls]=it;
  const tags=polls?polls.map(pid=>{const s=status(pid);return `<a class="tag ${s.c}" href="#vote" data-act="go-poll" data-p="${pid}">${esc(s.t)}</a>`}).join(''):'';
@@ -821,7 +957,7 @@ function renderPlan(){
  const seg=day.vary?`<div class="seg" role="group" aria-label="일정 고르기">${Object.keys(day.plans).map(o=>`<button type="button" data-act="var" data-k="${o}" aria-pressed="${o===k}">${esc(day.labels[o])}</button>`).join('')}</div><p class="segnote">${pick(day.vary)?'확정된 일정이야.':'투표 1위 일정을 먼저 보여 줘. 눌러서 미리 볼 수 있어.'} ${esc(day.segnote)}</p>`:'';
  const polls=POLLS.filter(p=>p.day===day.n),pv=DAYS[day.n-2],nx=DAYS[day.n];
  $('#plan-body').innerHTML=`<div class="dh"><img src="img/${day.img}.jpg" alt="${esc(day.alt)}"><div class="in"><span class="date">${day.date}</span><h2>${esc(day.title)}</h2></div></div>
- <div class="card info"><div><span class="ico">${I('bed')}</span><span>${STAY[day.stay]}</span></div><div><span class="ico">${I(day.n===5?'snow':'car')}</span><span>${esc(day.dist)}</span></div></div>
+ <div class="card info"><div><span class="ico">${I('bed')}</span><span>${STAY[day.stay]}</span></div><div><span class="ico">${I(day.n===5?'snow':'car')}</span><span>${esc(day.dist)}</span></div>${(()=>{const w=dayWx(day.n);if(!w)return'';const[e,l]=wxCode(w.c);return `<div><span class="ico" aria-hidden="true">${e}</span><span>${l?l+' · ':''}최고 ${deg(w.hi)} / 최저 ${deg(w.lo)}${w.sn>=0.5?' · 눈 '+Math.round(w.sn)+'cm':''}${w.ss?' · 해 지는 시각 '+String(w.ss).slice(11,16):''}</span></div>`})()}</div>
  ${seg}
  <ol class="tl">${items.map((it,i)=>itemHTML(it,i===live?'now':(live>-2&&i<live?'done':''))).join('')}</ol>
  <div class="tip"><span class="ico">${I('bulb')}</span><p>${esc(day.tip)}</p></div><p class="note">${esc(day.note)}</p>
@@ -835,7 +971,7 @@ function renderVote(){
   const{c,who}=tally(p.id),pk=pick(p.id),ld=leader(p.id),st=status(p.id);
   h+=`<article class="poll" id="poll-${p.id}"><div class="ph"><span class="lab">${esc(p.label)}</span><span class="tag ${st.c}">${esc(st.t)}</span></div><h3>${esc(p.q)}</h3><p class="sub">${esc(p.sub)}</p>
   <div class="car" id="car-${p.id}" tabindex="0" aria-label="${esc(p.q)} 후보">${p.opts.map(o=>{const mv=me!=null&&D.votes[p.id+'~'+me],mine=!!(mv&&mv.opt===o.id),w=who[o.id]||[];
-   return `<div class="opt${pk===o.id?' picked':(pk?' dim':'')}"><div class="im"><img src="img/${o.img}.jpg" alt="${esc(o.n)}" loading="lazy">${pk===o.id?'<span class="rk ok">확정</span>':(!pk&&ld===o.id?'<span class="rk">1위</span>':'')}<span class="nm">${esc(o.n)}</span><a class="mp" href="${MAP(o.q)}" target="_blank" rel="noopener" aria-label="${esc(o.n)} 지도">${I('pin')}</a></div>
+   return `<div class="opt${pk===o.id?' picked':(pk?' dim':'')}"><div class="im">${optIm(o,1)}${pk===o.id?'<span class="rk ok">확정</span>':(!pk&&ld===o.id?'<span class="rk">1위</span>':'')}<span class="nm">${esc(o.n)}</span><a class="mp" href="${MAP(o.q)}" target="_blank" rel="noopener" aria-label="${esc(o.n)} 지도">${I('pin')}</a></div>
    <div class="b">${o.m?`<span class="mt">${esc(o.m)}</span>`:''}${o.h?`<span class="h">${esc(o.h)}</span>`:''}${o.d.map(x=>`<p class="d">${esc(x)}</p>`).join('')}</div>
    <div class="ft"><div class="vrow"><span class="voters">${w.length?w.map(i=>av(i,'sm')).join(''):'<span class="none">아직 아무도</span>'}</span><span class="vc">${c[o.id]||0}표</span></div><button type="button" class="vbtn" data-act="vote" data-p="${p.id}" data-o="${o.id}" aria-pressed="${mine}">${mine?I('check')+'내가 고른 곳':'여기 갈래'}</button><button type="button" class="pk" data-act="pick" data-p="${p.id}" data-o="${o.id}">${pk===o.id?'확정 취소':'이걸로 확정'}</button></div></div>`}).join('')}</div>
   <div class="carnav"><span class="cnt">후보 ${p.opts.length}곳 · 옆으로 넘겨 봐</span><button class="nb" type="button" data-act="slide" data-t="car-${p.id}" data-d="-1" aria-label="이전 후보">${I('chevl')}</button><button class="nb" type="button" data-act="slide" data-t="car-${p.id}" data-d="1" aria-label="다음 후보">${I('chev')}</button></div>
@@ -918,7 +1054,7 @@ $('#s2-close').addEventListener('click',()=>{$('#sheet2').hidden=true});
 $('#sheet2').addEventListener('click',e=>{if(e.target.id==='sheet2')$('#sheet2').hidden=true});
 $('#s2-copy').addEventListener('click',async()=>{const ta=$('#share-text');try{await navigator.clipboard.writeText(ta.value);toast('복사했어! 단톡방에 붙여넣기 해 줘')}catch(x){ta.focus();ta.select();toast('복사가 막혔어. 글을 길게 눌러서 복사해 줘')}});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sheet').hidden)closeSheet();$('#sheet2').hidden=true}
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#say').hidden=true;if(!$('#sheet').hidden)closeSheet();$('#sheet2').hidden=true}
  const c=e.target;if(c&&c.classList&&c.classList.contains('car')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();slide(c,e.key==='ArrowRight'?1:-1)}});
 $('#nm-save').addEventListener('click',async()=>{const a=[0,1,2,3,4].map(i=>$('#nm-'+i).value.trim().slice(0,12));await saveSettings({members:a});toast('이름을 저장했어');$('#sh-names').open=false;openSheet(afterMe)});
 function slide(el,d){const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;const card=el.firstElementChild;const step=card?card.getBoundingClientRect().width+12:el.clientWidth*.8;el.scrollBy({left:d*step,behavior:sm?'auto':'smooth'})}
@@ -931,6 +1067,9 @@ document.addEventListener('click',async e=>{
  if(a==='share'){$('#share-text').value=summary();$('#sheet2').hidden=false;return}
  if(a==='setme'){me=+b.dataset.m;try{localStorage.setItem('hsd-me',String(me))}catch(x){}const cb=afterMe;closeSheet();renderAll();if(cb)cb();return}
  if(a==='go-poll'){pending=b.dataset.p;if(location.hash==='#vote'){e.preventDefault();route()}return}
+ if(a==='jump'){const el=document.getElementById(b.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(a==='say'){showSay(b.dataset.k);return}
+ if(a==='sayx'){$('#say').hidden=true;return}
  if(a==='slide'){const el=document.getElementById(b.dataset.t);if(el)slide(el,+b.dataset.d);return}
  if(a==='var'){planVar[curDay]=b.dataset.k;renderPlan();return}
  if(a==='vote'){const p=b.dataset.p,o=b.dataset.o;if(me==null){openSheet(()=>doVote(p,o));return}doVote(p,o);return}
@@ -978,7 +1117,7 @@ async function startFb(cfg){
 function startLocal(why){mode='local';loadLocal();setStat('warn','이 폰에만 저장');
  $('#h-local-t').innerHTML=why==='noconfig'?'<b>아직 Firebase 연결 전</b>config.js에 Firebase 설정을 넣으면 다 같이 저장돼. 지금은 입력한 내용이 이 폰에만 남아.':'<b>서버에 연결하지 못했어</b>인터넷이 되면 새로고침해 줘. 지금 입력한 내용은 이 폰에만 남아.';
  $('#h-local').hidden=false;renderAll()}
-loadLocal();route();renderAll();
+renderTools();loadLocal();route();renderAll();wxFetch();addEventListener('online',wxFetch);
 const cfg=window.HSD_FIREBASE;
 if(cfg&&typeof cfg.apiKey==='string'&&cfg.apiKey&&!/여기에/.test(cfg.apiKey)&&cfg.projectId)startFb(cfg);else startLocal('noconfig');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
