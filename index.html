@@ -356,6 +356,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vhead{padding:18px 0 4px}
 .vhead h1{font-size:clamp(32px,8vw,42px)}
 .vhead p{margin:8px 0 0}
+.vhead p a{color:var(--teal);font-weight:800}
 .vday{display:flex;align-items:center;gap:10px;margin:34px 0 14px}
 .vday b{font-family:var(--disp);font-weight:400;font-size:15px;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 12px;white-space:nowrap}
 .vday span{font-family:var(--disp);font-size:19px;color:var(--ink)}
@@ -400,9 +401,60 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="vhead">
       <h1>어디 갈까?</h1>
-      <p>놀거리는 하루에 하나씩. 한 사람이 한 표, 다시 누르면 취소돼. 다 같이 정했으면 '이걸로 확정'을 눌러 줘.</p>
+      <p>끼니마다 한 곳씩 골라 줘. 한 사람이 한 표, 다시 누르면 취소돼. 다 같이 정했으면 '이걸로 확정'을 눌러 줘. 일정에 없는 놀거리는 <a href="#fun">놀거리 탭</a>에서 하트로 골라 줘.</p>
     </div>
     <div id="vote-list"></div>
+    <details class="credit"><summary>사진 출처</summary><p>위키미디어 공용 사진을 잘라서 크기를 줄여 썼어. 이름 옆 라이선스를 따라. 나머지 사진은 처음 계획표에 있던 거야.</p><ul class="credit-list"></ul></details>
+  </div>
+</section>
+
+<!-- 놀거리 -->
+<style>
+.fbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 4px;padding:2px 16px 6px}
+.fbar::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.fchip.sort{margin-left:auto;color:var(--red)}
+.fchip.sort[aria-pressed=true]{background:var(--red);color:#fff}
+.ftop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--redbg);color:var(--red);border-radius:18px;padding:12px 14px;margin:10px 0 4px;font-weight:800;font-size:14.5px}
+.ftop button{border:0;background:none;padding:0;min-height:32px;color:var(--red);font-weight:900;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.flist{display:grid;gap:16px;margin-top:14px}
+@media (min-width:700px){.flist{grid-template-columns:1fr 1fr}}
+.fcard{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.fcard .im{position:relative;aspect-ratio:16/10;background:var(--soft)}
+.fcard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,30,0) 45%,rgba(6,18,30,.82))}
+.fcard .ar{position:absolute;top:12px;left:12px;z-index:2;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.95);color:#132F46}
+.fcard .hot{position:absolute;top:12px;right:12px;z-index:2;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:99px;background:var(--red);color:#fff}
+.fcard .nm{position:absolute;left:16px;right:60px;bottom:12px;z-index:1;color:#fff;font-family:var(--disp);font-size:23px;line-height:1.15}
+.fcard .mp{position:absolute;right:12px;bottom:12px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--red)}
+.fcard .b{padding:14px 16px 4px;display:grid;gap:6px;flex:1;align-content:start}
+.fcard .fw{justify-self:start;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--teal);background:var(--tealbg);border-radius:99px;padding:4px 11px}
+.fcard .fw .i{width:15px;height:15px}
+.fcard .mt{margin:2px 0 0;font-weight:800;color:var(--ink);font-size:15px}
+.fcard .d{margin:0;font-size:14.5px;line-height:1.55}
+.fcard .plink{min-height:40px}
+.fcard .ft{padding:6px 16px 16px;display:grid;gap:8px}
+.lkb{min-height:48px;border-radius:14px;border:0;background:var(--redbg);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
+.lkb[aria-pressed=true]{background:var(--red);color:#fff}
+.lkb .hv{font-size:18px;line-height:1}
+.fempty{color:var(--mute);text-align:center;padding:30px 0}
+.credit{font-size:12px;color:var(--mute);line-height:1.6;margin-top:22px}
+.credit summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
+.credit ul{margin:4px 0 0;padding-left:18px}
+.credit p{margin:0 0 4px;font-size:12px}
+.credit a{color:var(--mute)}
+</style>
+<section id="v-fun" hidden>
+  <div class="wrap">
+    <div class="vhead">
+      <h1>뭐 하고 놀까?</h1>
+      <p>일정에 없는 놀거리 후보야. 끌리는 곳에 하트를 눌러 두면, 빈 시간에 하트 많은 곳부터 가 보자.</p>
+    </div>
+    <div class="fbar" id="fun-bar" role="group" aria-label="지역 고르기"></div>
+    <div id="fun-top"></div>
+    <div class="flist" id="fun-list"></div>
+    <details class="credit"><summary>사진 출처</summary><p>위키미디어 공용 사진을 잘라서 크기를 줄여 썼어. 이름 옆 라이선스를 따라. 나머지 사진은 처음 계획표에 있던 거야.</p><ul class="credit-list"></ul></details>
   </div>
 </section>
 
@@ -613,8 +665,8 @@ legend{font-size:13px;font-weight:800;color:var(--mute);padding:0;margin-bottom:
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
-.tabs .in{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 32px var(--tabsh),0 0 0 1px var(--line)}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12.5px;font-weight:800;min-height:56px;border-radius:20px}
+.tabs .in{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 32px var(--tabsh),0 0 0 1px var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12px;white-space:nowrap;font-weight:800;min-height:56px;border-radius:20px}
 .tabs .i{width:23px;height:23px;stroke-width:1.9}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(6,16,26,.5);display:flex;align-items:flex-end;justify-content:center}
@@ -640,6 +692,7 @@ legend{font-size:13px;font-weight:800;color:var(--mute);padding:0;margin-bottom:
   <a href="#" data-v="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/></svg>홈</a>
   <a href="#plan" data-v="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M7.5 14h3M7.5 17.5h6"/></svg>일정</a>
   <a href="#vote" data-v="vote"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.8 2.8L16.5 9"/></svg>투표</a>
+  <a href="#fun" data-v="fun"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.4 5 5.4.7-4 3.8 1 5.4L12 15.8l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>놀거리</a>
   <a href="#money" data-v="money"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg>정산</a>
   <a href="#prep" data-v="prep"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg>준비</a>
 </div></nav>
@@ -718,62 +771,81 @@ const POLLS=[
   {id:'anan',n:'안안 야키니쿠',h:'숯불에 구워 먹는 소갈비',d:['밤 10시 30분까지 주문 가능.','10시 이후 주문은 10% 더 비싸.'],img:'d1-anan',q:'七輪焼肉 安安 恵庭店'},
   {id:'hama',n:'하마스시',h:'연어와 참치 초밥',d:['늦어도 밤 11시 30분까지 입장.','마지막 주문은 11시 45분이야.'],img:'d1-hama',q:'はま寿司 恵庭店'},
   {id:'yama',n:'야마오카야',h:'진한 돼지뼈 국물에 미소라멘',d:['24시간 열어서 밤늦게 가도 돼.','뜨끈한 국물이 당기면 여기로.'],img:'d1-yamaokaya',q:'ラーメン山岡家 恵庭店'},
-  {id:'gaja',n:'가자 에니와점',h:'야키니쿠 레스토랑',d:['저녁 4시부터 밤 11시까지, 마지막 주문 10시 30분.','고기 구워 먹고 싶으면 안안이랑 비교해 보자.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'ビラ・リストランテ GAJA 恵庭店 恵み野里美2-16-2'},
-  {id:'yamazaru',n:'야마노사루 에니와점',h:'이자카야 · 샤부샤부 무한리필',d:['밤 11시 넘어서도 음식 주문 가능.','무료 주차장 30대.'],emo:'🍲',g:['#5F3DC4','#211047'],q:'居酒屋 山の猿 恵庭店'}]},
+  {id:'gaja',img:'n-yakiniku1',n:'가자 에니와점',h:'야키니쿠 레스토랑',d:['저녁 4시부터 밤 11시까지, 마지막 주문 10시 30분.','고기 구워 먹고 싶으면 안안이랑 비교해 보자.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'ビラ・リストランテ GAJA 恵庭店 恵み野里美2-16-2'},
+  {id:'yamazaru',img:'n-shabu',n:'야마노사루 에니와점',h:'이자카야 · 샤부샤부 무한리필',d:['밤 11시 넘어서도 음식 주문 가능.','무료 주차장 30대.'],emo:'🍲',g:['#5F3DC4','#211047'],q:'居酒屋 山の猿 恵庭店'}]},
  {id:'d2-lunch',day:2,label:'화요일 11:30 · 점심',q:'치토세 시내 점심, 어디서 먹을까?',sub:'카트 타고 치토세 시내로 나와서 먹자. 한 곳에 줄이 길면 다른 곳으로 가자.',foot:'12시 반쯤 시코츠호로 출발하자. 점심이 늦어지면 철교 산책을 줄이고 얼음축제부터 보자.',opts:[
   {id:'aoki',n:'돈카츠 아오키 치토세점',m:'등심 돈카츠 정식 · 오전 11시부터',d:['두툼한 등심에 바삭한 튀김옷을 입혀 내는 집이야.','밥이랑 양배추를 곁들여 든든하게 먹기 좋아.','주차 공간이 있고 다섯 자리 예약도 문의할 수 있어.'],img:'d2-aoki',q:'とんかつ 檍 千歳店 北栄2丁目3-9'},
   {id:'ramai',n:'라마이 치토세점',m:'치킨 수프카레 · 오전 11시 30분부터',d:['닭고기랑 큼직한 채소가 들어간 뜨끈한 수프카레야.','치즈나 브로콜리 같은 토핑을 더해도 돼.','정말 배고픈 사람은 밥 1kg짜리 메뉴도 있어.'],img:'d2-ramai',q:'アジアンバー ラマイ 千歳店 北栄2丁目13-1'},
-  {id:'tamafuji',n:'돈카츠 다마후지 치토세점',m:'돈카츠 정식 · 오전 11시부터',d:['밥이랑 양배추는 더 달라고 하면 더 줘.','깨를 직접 갈아서 소스에 섞어 먹는 집이야.'],emo:'🍱',g:['#D9480F','#4A1E05'],q:'とんかつ 玉藤 千歳店'},
-  {id:'kintaro',n:'긴타로 스시',m:'점심 초밥 세트 · 11시 30분~14시',d:['동네 사람들이 오래 다닌 초밥집.','점심엔 초밥 몇 점에 국이 같이 나오는 세트가 인기야.','일요일은 쉬어.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'金太郎寿し 千歳市幸町2-1-2'}]},
+  {id:'tamafuji',img:'n-tonkatsu',n:'돈카츠 다마후지 치토세점',m:'돈카츠 정식 · 오전 11시부터',d:['밥이랑 양배추는 더 달라고 하면 더 줘.','깨를 직접 갈아서 소스에 섞어 먹는 집이야.'],emo:'🍱',g:['#D9480F','#4A1E05'],q:'とんかつ 玉藤 千歳店'},
+  {id:'kintaro',img:'n-sushi1',n:'긴타로 스시',m:'점심 초밥 세트 · 11시 30분~14시',d:['동네 사람들이 오래 다닌 초밥집.','점심엔 초밥 몇 점에 국이 같이 나오는 세트가 인기야.','일요일은 쉬어.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'金太郎寿し 千歳市幸町2-1-2'}]},
  {id:'d3-lunch',day:3,label:'수요일 11:30 · 점심',q:'오타루 점심은 운하 쪽? 역 쪽?',sub:'운하 근처엔 초밥, 해산물덮밥, 성게덮밥, 맥주홀이 모여 있고, 오타루역 쪽엔 다키나미와 나루토가 있어. 르타오는 디저트로!',foot:'마사즈시를 고르면 다섯 명이 같이 앉게 미리 예약하자. 공방에 갈 거면 르타오 본점도 가까워.',opts:[
   {id:'masa',n:'마사즈시 젠안',h:'운하 근처 초밥',d:['오전 11시 오픈.','다 같이 앉으려면 예약 추천.'],img:'d3-masa',q:'おたる政寿司 ぜん庵'},
   {id:'takinami',n:'다키나미 식당',h:'산카쿠시장 해산물덮밥',d:['연어알, 성게 등 원하는 재료를 골라 올리는 덮밥.'],img:'d3-takinami',q:'北のどんぶり屋 滝波食堂 小樽'},
   {id:'naruto',n:'나루토 본점',h:'닭 반 마리 튀김',d:['껍질째 바삭하게 튀긴 닭.','오타루역 쪽, 오전 11시 오픈.'],img:'d3-naruto',q:'若鶏時代なると 本店'},
   {id:'letao',n:'르타오 본점',h:'더블 프로마주',d:['치즈케이크 한 조각에 커피.','배부르면 숙소로 포장!'],img:'d3-letao',q:'小樽洋菓子舗ルタオ本店'},
-  {id:'ryoba',n:'기타노료바 운하점',m:'해산물덮밥·초밥 · 11시~17시',d:['수산물 가게가 같이 하는 식당이야.','재료 10가지를 올린 오마카세 해산물덮밥이 추천 메뉴.','쉬는 날 없이 영업.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'北の漁場 小樽運河店 小樽市堺町5-35'},
-  {id:'aburiya',n:'홋카이 아부리야키 운하창고',m:'숯불 해산물구이 · 점심 11시~15시',d:['운하 옆 옛 창고를 고친 가게.','해산물을 숯불에 구워 먹고, 회랑 해산물덮밥, 징기스칸도 있어.','쉬는 날이 정해져 있지 않아.'],emo:'🔥',g:['#F76707','#5A1A00'],q:'北海あぶりやき運河倉庫 小樽市港町5-4'},
-  {id:'seichiya',n:'세이치야 운하점',m:'성게덮밥 · 10시~17시',d:['성게 다섯 가지를 비교해 먹는 덮밥이 대표 메뉴.','예약은 오전 10시 입장만 받아서 점심엔 그냥 가자.'],emo:'🍣',g:['#FAB005','#6B4A00'],q:'うに専門店世壱屋 小樽運河店 小樽市堺町2-18'},
-  {id:'soko',n:'오타루소코 No.1',m:'맥주홀 · 11시~22시',d:['크루즈 승선장 바로 옆 창고 건물.','직접 만든 맥주에 소시지 같은 독일식 안주. 운전자는 무알코올로!'],emo:'🍺',g:['#E8A317','#4A2800'],q:'小樽倉庫No.1 小樽市港町5-4'}]},
+  {id:'ryoba',img:'n-kaisen1',n:'기타노료바 운하점',m:'해산물덮밥·초밥 · 11시~17시',d:['수산물 가게가 같이 하는 식당이야.','재료 10가지를 올린 오마카세 해산물덮밥이 추천 메뉴.','쉬는 날 없이 영업.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'北の漁場 小樽運河店 小樽市堺町5-35'},
+  {id:'aburiya',img:'n-robata',n:'홋카이 아부리야키 운하창고',m:'숯불 해산물구이 · 점심 11시~15시',d:['운하 옆 옛 창고를 고친 가게.','해산물을 숯불에 구워 먹고, 회랑 해산물덮밥, 징기스칸도 있어.','쉬는 날이 정해져 있지 않아.'],emo:'🔥',g:['#F76707','#5A1A00'],q:'北海あぶりやき運河倉庫 小樽市港町5-4'},
+  {id:'seichiya',img:'n-uni',n:'세이치야 운하점',m:'성게덮밥 · 10시~17시',d:['성게 다섯 가지를 비교해 먹는 덮밥이 대표 메뉴.','예약은 오전 10시 입장만 받아서 점심엔 그냥 가자.'],emo:'🍣',g:['#FAB005','#6B4A00'],q:'うに専門店世壱屋 小樽運河店 小樽市堺町2-18'},
+  {id:'soko',img:'n-soko',n:'오타루소코 No.1',m:'맥주홀 · 11시~22시',d:['크루즈 승선장 바로 옆 창고 건물.','직접 만든 맥주에 소시지 같은 독일식 안주. 운전자는 무알코올로!'],emo:'🍺',g:['#E8A317','#4A2800'],q:'小樽倉庫No.1 小樽市港町5-4'}]},
  {id:'d3-act',day:3,label:'수요일 오후 · 놀거리',short:'수요일 놀거리',q:'오타루에서 눈썰매 탈까, 유리잔 만들까?',sub:'점심 먹고 12시 45분에 출발하자. 썰매장은 운하에서 차로 약 5km, 유리공방은 사카이마치 거리에 있어.',foot:'공방을 고르면 출국 전에 다섯 자리부터 예약하자. 온라인 예약은 2월 1일 월요일 오후 5시에 마감돼.',link:['공방 예약 안내','https://kitaichiglass.co.jp/seisakutaikenkobo/'],opts:[
   {id:'tengu',n:'덴구야마 스노파크',m:'1시간 대여 · 썰매 500엔, 튜브 1,000엔',d:['산 아래 매표소에서 썰매를 빌려 바로 타자.','입장료가 없어서 다섯 명이 한 대씩 빌려도 2,500엔.','눈이 부족한 날엔 튜브를 못 탈 수도 있어.'],img:'d3-tengu',q:'小樽天狗山スキー場 山麓',cost:2500,cn:'썰매 기준, 튜브는 5,000엔'},
   {id:'glass',n:'기타이치 유리공방',m:'약 30분 · 1인 3,240엔부터',d:['유리잔에 각자 이니셜을 새겨서 가져가자.','잔이랑 도안 세 장을 포함해 다섯 명은 16,200엔부터.','고르는 잔이나 도안에 따라 가격이 달라져.'],img:'d3-glass',q:'北一硝子 製作体験工房 小樽市堺町7-8',cost:16200,cn:'최저가 기준'}]},
  {id:'d3-dinner',day:3,label:'수요일 18:00 · 저녁',q:'오타루 다녀와서 에니와 저녁은?',sub:'5시쯤 숙소에 도착하니까 잠깐 쉬고 6시에 나가자. 다 에니와 안이라 차로 금방이야.',foot:'목요일 저녁이 맥주원 징기스칸이라, 징기스칸 두 곳은 겹치는 걸 감안하고 골라. 월요일에 간 곳은 빼고 고르자.',opts:[
-  {id:'valhalla',n:'맥주 공장 발할라',m:'징기스칸 · 겨울엔 11시~20시',d:['삿포로맥주 홋카이도 공장 안 징기스칸 식당.','마지막 주문 19시 30분, 화요일은 쉬어.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'サッポロビール北海道工場 ヴァルハラ 恵庭市戸磯542-1'},
-  {id:'ramutaro',n:'징기스칸 라무타로',m:'징기스칸 · 17시~22시',d:['양고기 전문 징기스칸 집.','월요일이랑 첫째·셋째·다섯째 화요일은 쉬어. 2월 3일 수요일은 열어.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'北海道ジンギスカン ラム太郎 恵庭市栄恵町47'},
-  {id:'kurohime',n:'숯불 야키니쿠 구로히메',m:'야키니쿠 · 17시~22시',d:['숯불에 구워 먹는 야키니쿠.','마지막 주문 21시 30분.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'炭火焼肉くろひめ 恵庭店 恵庭市黄金中央3-11-4'},
-  {id:'gaja',n:'가자 에니와점',h:'야키니쿠 레스토랑',d:['저녁 4시부터 밤 11시까지, 마지막 주문 10시 30분.','고기 구워 먹고 싶으면 안안이랑 비교해 보자.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'ビラ・リストランテ GAJA 恵庭店 恵み野里美2-16-2'},
-  {id:'yamazaru',n:'야마노사루 에니와점',h:'이자카야 · 샤부샤부 무한리필',d:['밤 11시 넘어서도 음식 주문 가능.','무료 주차장 30대.'],emo:'🍲',g:['#5F3DC4','#211047'],q:'居酒屋 山の猿 恵庭店'},
+  {id:'valhalla',img:'n-valhalla',n:'맥주 공장 발할라',m:'징기스칸 · 겨울엔 11시~20시',d:['삿포로맥주 홋카이도 공장 안 징기스칸 식당.','마지막 주문 19시 30분, 화요일은 쉬어.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'サッポロビール北海道工場 ヴァルハラ 恵庭市戸磯542-1'},
+  {id:'ramutaro',img:'n-jingis1',n:'징기스칸 라무타로',m:'징기스칸 · 17시~22시',d:['양고기 전문 징기스칸 집.','월요일이랑 첫째·셋째·다섯째 화요일은 쉬어. 2월 3일 수요일은 열어.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'北海道ジンギスカン ラム太郎 恵庭市栄恵町47'},
+  {id:'kurohime',img:'n-yakiniku2',n:'숯불 야키니쿠 구로히메',m:'야키니쿠 · 17시~22시',d:['숯불에 구워 먹는 야키니쿠.','마지막 주문 21시 30분.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'炭火焼肉くろひめ 恵庭店 恵庭市黄金中央3-11-4'},
+  {id:'gaja',img:'n-yakiniku1',n:'가자 에니와점',h:'야키니쿠 레스토랑',d:['저녁 4시부터 밤 11시까지, 마지막 주문 10시 30분.','고기 구워 먹고 싶으면 안안이랑 비교해 보자.'],emo:'🥩',g:['#E8590C','#5C1A0B'],q:'ビラ・リストランテ GAJA 恵庭店 恵み野里美2-16-2'},
+  {id:'yamazaru',img:'n-shabu',n:'야마노사루 에니와점',h:'이자카야 · 샤부샤부 무한리필',d:['밤 11시 넘어서도 음식 주문 가능.','무료 주차장 30대.'],emo:'🍲',g:['#5F3DC4','#211047'],q:'居酒屋 山の猿 恵庭店'},
   {id:'anan',n:'안안 야키니쿠',h:'숯불에 구워 먹는 소갈비',d:['월요일 저녁 후보였던 곳.','밤 10시 30분까지 주문 가능.'],img:'d1-anan',q:'七輪焼肉 安安 恵庭店'},
   {id:'hama',n:'하마스시',h:'연어와 참치 초밥',d:['월요일 저녁 후보였던 곳.','고기가 질리면 초밥으로.'],img:'d1-hama',q:'はま寿司 恵庭店'},
   {id:'yama',n:'야마오카야',h:'진한 돼지뼈 국물에 미소라멘',d:['월요일 저녁 후보였던 곳.','24시간 열어서 시간 걱정 없어.'],img:'d1-yamaokaya',q:'ラーメン山岡家 恵庭店'}]},
  {id:'d4-lunch',day:4,label:'목요일 13:00 · 점심',q:'마루야마 점심은 뭐 먹을까?',sub:'점심 먹고 바로 지하철로 오도리 눈축제에 가니까 빨리 먹고 나가자. 스시젠 본점은 14시에 점심 주문이 끝나.',opts:[
   {id:'sushizen',n:'스시젠 본점',h:'카운터 초밥',d:['역 1번 출구에서 3분.','점심은 오후 2시 주문 마감.'],img:'d4-sushizen',q:'すし善 本店 円山'},
   {id:'ureshi',n:'마루야마 嬉',h:'숙소 근처 라멘',d:['카운터가 7석뿐이라 나눠 앉을 수도 있어.'],img:'d4-ureshi',q:'札幌 円山 嬉 大通西23丁目'},
-  {id:'picante',n:'마루야마 피칸티',h:'채소 듬뿍 수프카레',d:['마루야마코엔역에서 걸어서 4분.','11시~19시 30분, 쉬는 날 없이 영업.'],emo:'🍛',g:['#F59F00','#6B4300'],q:'円山ピカンティ 札幌'},
-  {id:'jinjin',n:'中華 人人人 마루야마클래스점',h:'중화요리 점심',d:['마루야마클래스 3층.','평일 점심은 11시~15시.'],emo:'🥟',g:['#C92A2A','#3B0A0A'],q:'チャイニーズレストラン 人人人 マルヤマクラス店'}]},
+  {id:'picante',img:'n-curry',n:'마루야마 피칸티',h:'채소 듬뿍 수프카레',d:['마루야마코엔역에서 걸어서 4분.','11시~19시 30분, 쉬는 날 없이 영업.'],emo:'🍛',g:['#F59F00','#6B4300'],q:'円山ピカンティ 札幌'},
+  {id:'jinjin',img:'n-chinese',n:'中華 人人人 마루야마클래스점',h:'중화요리 점심',d:['마루야마클래스 3층.','평일 점심은 11시~15시.'],emo:'🥟',g:['#C92A2A','#3B0A0A'],q:'チャイニーズレストラン 人人人 マルヤマクラス店'}]},
  {id:'d5-lunch',day:5,label:'금요일 12:15 · 점심',q:'금요일 점심, 스스키노 쪽에서 뭐 먹을까?',sub:'쓰도무에서 도호선 타고 호스이스스키노역에서 내려서 먹자. 먹고 나서 바로 스스키노 얼음조각부터 봐.',foot:'눈축제 기간이라 줄이 길 수 있어. 너무 길면 키노토야 파르페로 가볍게 먹고 넘어가자.',opts:[
   {id:'garaku',n:'가라쿠 삿포로 본점',h:'닭다리 수프카레',d:['닭다리와 채소를 넣은 국물 카레.','11시 반 오픈.'],img:'d5-garaku',q:'スープカレー GARAKU 札幌本店 南3条東2丁目'},
   {id:'suage',n:'스아게 플러스',h:'꼬치 수프카레',d:['닭고기와 채소를 꼬치로.','11시 반부터 현장 대기.'],img:'d5-suage',q:'Soup Curry Suage+ 札幌'},
   {id:'keyaki',n:'게야키 본점',h:'삿포로 미소라멘',d:['채소를 수북하게 올린 라멘.','카레보다 면이 당기는 날.'],img:'d5-keyaki',q:'けやき すすきの本店'},
   {id:'kinotoya',n:'키노토야 오도리점',h:'과일 오믈렛 파르페',d:['폭신한 시트에 과일과 크림.','오도리역 근처라 오후 동선이랑 맞아.'],img:'d5-kinotoya',q:'きのとや 大通公園店'},
-  {id:'donchaya',n:'돈부리차야 니조시장점',h:'해산물덮밥',d:['니조시장 안 덮밥집, 7시 30분~17시.','연어알, 성게, 게 같은 재료를 골라 올려.'],emo:'🍚',g:['#0C8599','#0B3D4F'],q:'どんぶり茶屋 二条市場店 札幌市中央区南3条東1-7'},
-  {id:'oiso',n:'오이소 니조시장',h:'해산물 식당',d:['니조시장 안 해산물 식당.','오전 7시부터 저녁 7시까지 영업.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'大磯 二条市場 札幌'}]},
+  {id:'donchaya',img:'n-kaisen2',n:'돈부리차야 니조시장점',h:'해산물덮밥',d:['니조시장 안 덮밥집, 7시 30분~17시.','연어알, 성게, 게 같은 재료를 골라 올려.'],emo:'🍚',g:['#0C8599','#0B3D4F'],q:'どんぶり茶屋 二条市場店 札幌市中央区南3条東1-7'},
+  {id:'oiso',img:'n-nijo',n:'오이소 니조시장',h:'해산물 식당',d:['니조시장 안 해산물 식당.','오전 7시부터 저녁 7시까지 영업.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'大磯 二条市場 札幌'}]},
  {id:'d5-eve',day:5,label:'금요일 18:30 · 저녁',q:'마지막 밤 저녁은 스스키노에서!',sub:'오도리 조명 보고 스스키노 쪽으로 걸어가서 먹자. 7시 45분쯤 모이와야마로 출발해.',foot:'모이와야마 올라가는 막차가 21시 30분이라, 저녁이 길어지면 야경은 조금 늦게 봐도 돼. 눈축제 기간이니 예약되는 곳은 정해지면 바로 예약하자.',opts:[
-  {id:'hachikyo',n:'우미 하치쿄 본점',m:'해산물 이자카야 · 18시부터',d:['밥 위에 연어알을 넘치게 부어 주는 쓰콧코메시가 유명해.','월~토 18시~24시, 예약 추천.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'海味はちきょう 本店 札幌市中央区南3条西3'},
-  {id:'sumire',n:'스미레 스스키노점',h:'진한 삿포로 미소라멘',d:['평소엔 오후 5시부터 자정까지.','빨리 먹고 야경 보러 가기 좋아.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'すみれ 札幌すすきの店'},
-  {id:'daruma',n:'징기스칸 다루마 본점',h:'삿포로 원조 징기스칸',d:['자리가 14석뿐이라 줄을 설 수 있어.','밤 11시까지 영업.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'成吉思汗だるま 本店 札幌'},
-  {id:'kaniya',n:'삿포로 가니야 본점',m:'게 요리 · 저녁 17시~22시',d:['게 전골 가니스키가 대표 메뉴.','호스이스스키노역 2번 출구에서 2분, 마지막 주문 21시 30분.'],emo:'🦀',g:['#E03131','#5C0F0F'],q:'札幌かに家 本店'},
-  {id:'hanamaru',n:'시키 하나마루 스스키노점',h:'눈앞에서 쥐어 주는 초밥',d:['스스키노역 3번 출구에서 2분.','예약할 수 있어서 다섯 명 자리 잡기 좋아.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'四季 花まる すすきの店 南4条西2'}]},
+  {id:'hachikyo',img:'n-ikura',n:'우미 하치쿄 본점',m:'해산물 이자카야 · 18시부터',d:['밥 위에 연어알을 넘치게 부어 주는 쓰콧코메시가 유명해.','월~토 18시~24시, 예약 추천.'],emo:'🐟',g:['#0C8599','#0B3D4F'],q:'海味はちきょう 本店 札幌市中央区南3条西3'},
+  {id:'sumire',img:'n-ramen1',n:'스미레 스스키노점',h:'진한 삿포로 미소라멘',d:['평소엔 오후 5시부터 자정까지.','빨리 먹고 야경 보러 가기 좋아.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'すみれ 札幌すすきの店'},
+  {id:'daruma',img:'n-jingis2',n:'징기스칸 다루마 본점',h:'삿포로 원조 징기스칸',d:['자리가 14석뿐이라 줄을 설 수 있어.','밤 11시까지 영업.'],emo:'🐑',g:['#9C36B5','#2B0F33'],q:'成吉思汗だるま 本店 札幌'},
+  {id:'kaniya',img:'n-kani',n:'삿포로 가니야 본점',m:'게 요리 · 저녁 17시~22시',d:['게 전골 가니스키가 대표 메뉴.','호스이스스키노역 2번 출구에서 2분, 마지막 주문 21시 30분.'],emo:'🦀',g:['#E03131','#5C0F0F'],q:'札幌かに家 本店'},
+  {id:'hanamaru',img:'n-sushi2',n:'시키 하나마루 스스키노점',h:'눈앞에서 쥐어 주는 초밥',d:['스스키노역 3번 출구에서 2분.','예약할 수 있어서 다섯 명 자리 잡기 좋아.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'四季 花まる すすきの店 南4条西2'}]},
  {id:'d6-meal',day:6,label:'토요일 · 공항',q:'비행기 타기 전 마지막 한 끼',sub:'13시 20분 출발이니까 짐부터 부치고, 출국 심사 끝나면 국제선 네 곳 중에서 고르자.',foot:'국내선 세 곳은 공항에 일찍 도착해서 국제선 수속 전 여유가 있을 때만!',opts:[
   {id:'miso',n:'홋카이도 미소 키친',m:'국제선 3층 출국장',h:'돼지고기덮밥이나 돈가스 카레',d:['밥이 당기면 여기.'],img:'d6-miso',q:'新千歳空港 北海道味噌キッチン'},
   {id:'suzuhana',n:'스즈하나',m:'국제선 3층 출국장',h:'해산물 요리와 도시락',d:['간단히 먹고 싶을 때.'],img:'d6-suzuhana',q:'新千歳空港 北の味覚 すず花 国際線ゲート店'},
-  {id:'taishin',n:'삿포로 라멘 다이신',m:'국제선 3층 출국장',h:'흰 된장·붉은 된장 섞은 미소라멘',d:['겨울엔 9시 30분~15시 30분.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'新千歳空港 札幌拉麺大心 国際線'},
-  {id:'keyaki6',n:'게야키 국제선점',m:'국제선 3층 출국장',h:'세 가지 된장 미소라멘',d:['10시~15시.','스스키노 게야키 본점이랑 같은 집.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'新千歳空港 札幌味噌拉麺専門店けやき 国際線'},
+  {id:'taishin',img:'n-ramen3',n:'삿포로 라멘 다이신',m:'국제선 3층 출국장',h:'흰 된장·붉은 된장 섞은 미소라멘',d:['겨울엔 9시 30분~15시 30분.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'新千歳空港 札幌拉麺大心 国際線'},
+  {id:'keyaki6',img:'d5-keyaki',n:'게야키 국제선점',m:'국제선 3층 출국장',h:'세 가지 된장 미소라멘',d:['10시~15시.','스스키노 게야키 본점이랑 같은 집.'],emo:'🍜',g:['#F08C00','#6B2E00'],q:'新千歳空港 札幌味噌拉麺専門店けやき 国際線'},
   {id:'ichigen',n:'에비소바 이치겐',m:'국내선 3층',h:'단새우로 국물을 낸 라멘',d:['아침 9시부터 영업.'],img:'d6-ichigen',q:'新千歳空港 えびそば一幻'},
   {id:'shirakaba',n:'시라카바 산소',m:'국내선 3층',h:'두 가지 된장을 섞은 미소라멘',d:['아침 9시부터 영업.'],img:'d6-shirakaba',q:'新千歳空港 白樺山荘'},
-  {id:'kantaro',n:'하코타로',m:'국내선 3층',h:'하코다테에서 온 초밥집',d:['11시 오픈.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'新千歳空港 函太郎'}]}
+  {id:'kantaro',img:'n-kaiten',n:'하코타로',m:'국내선 3층',h:'하코다테에서 온 초밥집',d:['11시 오픈.'],emo:'🍣',g:['#1971C2','#0B2545'],q:'新千歳空港 函太郎'}]}
 ];
 const PM=Object.fromEntries(POLLS.map(p=>[p.id,p]));
+
+/* ---------- 놀거리 후보 (일정에 없는 것, 하트로 관심 표시) ---------- */
+const ACT_AREAS=['삿포로','오타루','치토세·에니와','공항'];
+const ACTS=[
+ {id:'jingu',emo:'⛩️',g:['#B42318','#3B0A0A'],area:'삿포로',n:'홋카이도 신궁',when:'목·금 아침 산책',m:'2월엔 7시~16시 · 무료',d:['숙소 근처 마루야마 공원을 지나 걸어가는 홋카이도 대표 신사야.','눈 덮인 숲길이 예뻐서 아침 산책으로 딱이야. 마루야마코엔역에서 걸어서 15분.'],img:'a-jingu',q:'北海道神宮'},
+ {id:'zoo',emo:'🐻‍❄️',g:['#2F6F9F','#0E2A40'],area:'삿포로',n:'마루야마 동물원',when:'목·금 낮, 숙소 근처',m:'겨울 9시 30분~16시 · 1인 800엔',d:['북극곰, 눈표범, 레서판다처럼 추위에 강한 동물들이 겨울에 더 활발해.','추위에 약한 동물은 실내에서 볼 수 있어. 마지막 입장은 15시 30분.'],img:'a-zoo',q:'札幌市円山動物園',link:['동물원 안내','https://www.city.sapporo.jp/zoo/']},
+ {id:'okura',emo:'🎿',g:['#1D6FA3','#0B2540'],area:'삿포로',n:'오쿠라야마 전망대',when:'목·금 낮',m:'겨울 9시~17시 · 리프트 왕복 1,000엔',d:['스키 점프대 옆 리프트로 해발 307m 출발 지점까지 올라가.','점프 선수 눈높이로 삿포로 시내를 내려다볼 수 있어.','마루야마코엔역에서 버스로 15분. 점프 대회나 공식 연습 날은 못 올라가.'],img:'a-okura',q:'大倉山展望台',link:['전망대 안내','https://okurayama-jump.jp/']},
+ {id:'shiroi',emo:'🍫',g:['#8B5E3C','#2E1A0E'],area:'삿포로',n:'시로이 코이비토 파크',when:'목·금 낮',m:'10시~18시 · 유료 구역 800엔',d:['홋카이도 대표 과자 시로이 코이비토를 만드는 테마파크야.','무료 구역만 둘러봐도 되고, 과자 꾸미기 체험은 따로 돈 내고 해.','도자이선 미야노사와역에서 걸어서 7분, 유료 입장은 16시 30분까지.'],img:'a-shiroi',q:'白い恋人パーク',link:['파크 안내','https://www.shiroikoibitopark.jp/']},
+ {id:'tvtower',emo:'🗼',g:['#C2410C','#3B1206'],area:'삿포로',n:'삿포로 TV타워 전망대',when:'금요일 오도리 구경할 때',m:'9시~22시 · 1인 1,200엔',d:['지상 90m 전망대에서 눈축제 오도리 회장을 한눈에 내려다봐.','조명 켜진 밤에 올라가도 좋아.'],img:'a-tvtower',q:'さっぽろテレビ塔'},
+ {id:'noria',emo:'🎡',g:['#7C3AED','#21104A'],area:'삿포로',n:'노르베사 관람차 노리아',when:'금요일 밤, 스스키노',m:'한 바퀴 약 10분 · 밤 11시까지',d:['스스키노 노르베사 건물 옥상에 있는 관람차야.','곤돌라 안에 히터가 있어서 겨울에도 따뜻해. 노란 곤돌라는 타면 소원이 이뤄진대.'],q:'nORBESA 観覧車 nORIA'},
+ {id:'bowl',emo:'🎳',g:['#0F766E','#06302C'],area:'삿포로',n:'라운드원 스스키노 볼링',when:'금요일 밤',m:'볼링 1게임 1인 1,240엔 (신발 포함)',d:['다섯 명이 한 레인에서 개인전으로 붙자.','대기가 길면 다트나 당구로 바꿔도 돼. 요금은 따로야.'],img:'d5-bowl',q:'ラウンドワン 札幌すすきの店'},
+ {id:'spocha',emo:'🏓',g:['#0369A1','#082F49'],area:'삿포로',n:'시로이시 스포챠',when:'날씨 나쁜 날 실내',m:'90분 1인 2,340엔부터',d:['라운드원에서 탁구, 당구, 다트 같은 걸 시간 안에 마음껏 해.','다트 꼴찌가 저녁 설거지 어때?'],img:'d4-spocha',q:'ラウンドワンスタジアム 札幌・白石本通店'},
+ {id:'takino',emo:'🛷',g:['#0E7490','#083344'],area:'삿포로',n:'다키노 스노월드',when:'차 있을 때 (목요일 반납 전)',m:'9시~16시 · 입장 무료, 주차 500엔',d:['200m짜리 긴 튜브 썰매 코스를 무료로 탈 수 있어.','삿포로 남쪽 끝이라 시내에서 차로 30분쯤 걸려.'],img:'d4-takino',q:'滝野すずらん丘陵公園 東口駐車場'},
+ {id:'fish',emo:'🎣',g:['#1E40AF','#0B1B4A'],area:'삿포로',n:'바라토강 빙어낚시',when:'오전 반나절, 예약 필요',m:'08:45~12:15 · 1인 6,000엔',d:['삿포로역에서 낚시터까지 왕복 차량과 장비가 포함된 투어야.','잡은 빙어는 가이드가 그 자리에서 튀겨 줘. 현금이랑 방한복 챙기기.'],img:'d5-fish',q:'ローソン 札幌北8条西店 札幌市北区',link:['투어 예약 안내','https://h-takarajima.com/programs/385909/']},
+ {id:'orgel',emo:'🎶',g:['#9A3412','#3B1206'],area:'오타루',n:'오타루 오르골당 본관',when:'수요일 오타루',m:'9시~18시 · 무료',d:['1912년 지은 벽돌 건물 안에 오르골이 가득해.','가게 앞 증기 시계는 15분마다 울리고, 정각엔 멜로디를 끝까지 연주해.','2월엔 오르골 만들기 체험 일부를 쉬어.'],img:'a-orgel',q:'小樽オルゴール堂 本館',link:['오르골당 안내','https://www.otaru-orgel.co.jp/']},
+ {id:'aqua',emo:'🐟',g:['#0284C7','#0B2A44'],area:'치토세·에니와',n:'연어 고향 치토세 수족관',when:'화요일 치토세',m:'2월엔 10시~16시 · 1인 800엔',d:['진짜 지토세강 속을 유리창으로 들여다보는 수중 관찰 존이 있어.','시코츠호 물빛을 재현한 큰 수조도 볼 만해. 치토세역에서 걸어서 10분, 주차 무료.'],img:'a-aqua',q:'サケのふるさと 千歳水族館',link:['수족관 안내','https://chitose-aq.jp/']},
+ {id:'honoka',emo:'♨️',g:['#B45309','#3D1D05'],area:'치토세·에니와',n:'에니와 온천 호노카',when:'월·수 밤, 에니와 숙소에서',m:'9시~24시 · 어른 1,000엔 안팎',d:['홋카이도 유산으로 꼽힌 모르 온천이랑 소금 온천을 같이 즐길 수 있어.','암반욕도 입욕료만 내면 쓸 수 있고, 만화책 휴게실도 있어.'],q:'えにわ温泉 ほのか 恵庭市戸磯397-2',link:['온천 안내','https://yudokoro-honoka.jp/eniwa/']},
+ {id:'royce',emo:'🍫',g:['#6B3E26','#24130A'],area:'공항',n:'로이스 초콜릿 월드',when:'토요일 공항에서',m:'공항 3층 · 견학 무료',d:['공항 안 초콜릿 공장을 유리창 너머로 구경해.','로이스 과자는 여기서 사 가자.'],q:'新千歳空港 ロイズチョコレートワールド'}
+];
 const FIXED=[['신치토세 모터랜드 카트','2.2 화 · 1인 7,000엔',35000],['시코츠호 얼음축제 입장','2.2 화 · 1인 1,000엔',5000],['오타루 운하 크루즈','2.3 수 · 1인 1,800엔',9000],['에스콘필드 온천','2.4 목 · 1인 2,500엔',12500],['삿포로 맥주박물관 입장','2.4 목 · 1인 1,000엔',5000],['모이와야마 로프웨이','2.5 금 · 왕복 1인 2,100엔',10500],['공항 가는 지하철 + JR','2.6 토 · 1인 1,270엔',6350]];
 
 const PREP=[
@@ -827,6 +899,38 @@ const PHRASES=[
  ['운전·주유',[['レギュラー満タンでお願いします。','레규라 만탄데 오네가이시마스','일반 휘발유 가득 넣어 주세요.'],['駐車場はどこですか？','츄샤조와 도코데스카','주차장이 어디예요?'],['ETCカードも借りたいです。','이티시 카도모 카리타이데스','ETC 카드도 빌리고 싶어요.'],['車を返しに来ました。','쿠루마오 카에시니 키마시타','차 반납하러 왔어요.']]],
  ['쇼핑·관광',[['免税できますか？','멘제이 데키마스카','면세 되나요?'],['袋はいりません。','후쿠로와 이리마센','봉투는 필요 없어요.'],['写真を撮ってもらえますか？','샤신오 톳테 모라에마스카','사진 좀 찍어 주실 수 있어요?']]],
  ['급할 때',[['助けてください。','타스케테 쿠다사이','도와주세요.'],['トイレはどこですか？','토이레와 도코데스카','화장실이 어디예요?'],['韓国語が話せる人はいますか？','칸코쿠고가 하나세루 히토와 이마스카','한국어 하는 분 있어요?'],['病院に行きたいです。','뵤인니 이키타이데스','병원에 가고 싶어요.']]]
+];
+
+/* 위키미디어 공용 사진 출처 (잘라서 크기를 줄여 씀) */
+const CREDITS=[
+ ["가자·안안 비교용 야키니쿠","Jonathan Lin","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"],
+ ["구로히메 야키니쿠","Syced","CC0","https://commons.wikimedia.org/wiki/File:Steak_at_yakiniku_restaurant_just_outside_Moon_Beach.jpg"],
+ ["야마노사루 샤부샤부","漱石の猫","CC0","https://commons.wikimedia.org/wiki/File:Shabu-shabu_Sapporo.jpg"],
+ ["다마후지 돈카츠","ayustety","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg"],
+ ["긴타로·하나마루 초밥","Syced","CC0","https://commons.wikimedia.org/wiki/File:2009%2C_sushi_in_Otaru.jpg"],
+ ["기타노료바 해산물덮밥","pxfuel","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kaisendon_001.jpg"],
+ ["아부리야키 운하창고","The devious diesel","CC0","https://commons.wikimedia.org/wiki/File:Robatayaki_Osaka_2026_1.jpg"],
+ ["세이치야 성게덮밥","切干大根","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Uni_don_in_shakotan.jpg"],
+ ["오타루소코 No.1","Braveheart","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Otaru_Beer_Brewery_01.jpg"],
+ ["발할라 (삿포로맥주 홋카이도 공장)","Prosperosity","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Sapporo_Beer_Factory_Eniwa_01.jpg"],
+ ["라무타로 징기스칸","Raita Futo","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jingisukan_%2846537378761%29.jpg"],
+ ["다루마 징기스칸","mdid","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jingisukan_at_Asahi_Beer_Community_Hall.jpg"],
+ ["마루야마 피칸티","Benford Choi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Soup-Curry_%EF%BC%9A_PICANTE%2C_Sapporo%2C_Japan_-_panoramio.jpg"],
+ ["人人人 중화요리","ノボホショコロトソ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Niku_Chahan_and_Gyoza_01.jpg"],
+ ["돈부리차야 해산물덮밥","海鮮ドン","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"],
+ ["오이소 (니조시장)","Wing1990hk","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Nijo_fish_Market_2014.jpg"],
+ ["하치쿄 연어알덮밥","ノボホショコロトソ","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Salmon_Ikura_don_01.jpg"],
+ ["스미레 미소라멘","ノボホショコロトソ","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Miso_ramen_of_Sapporo_01.jpg"],
+ ["다이신 미소라멘","ノボホショコロトソ","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Miso_corn_ramen_in_Sapporo_01.jpg"],
+ ["가니야 게 요리","Asturio Cantabrio","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kanisuki_ac_%281%29.jpg"],
+ ["하코타로 회전초밥","june29","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Kaiten_zushi_plates_by_june29_in_Otaru%2C_Hokkaido.jpg"],
+ ["홋카이도 신궁","t-konno","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hokkaido_Jingu_Torii_in_the_snow.jpg"],
+ ["마루야마 동물원","Ozizo","CC0","https://commons.wikimedia.org/wiki/File:Sapporo_Maruyama_Zoo_Main_Gate.JPG"],
+ ["오쿠라야마 전망대","taku-k","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Okurayama_ski-jump_stadium-%E5%A4%A7%E5%80%89%E5%B1%B1%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%97%E7%AB%B6%E6%8A%80%E5%A0%B4.jpg"],
+ ["시로이 코이비토 파크","掬茶","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shiroi_Koibito_Park_20260703k.jpg"],
+ ["삿포로 TV타워","Chiranthi W.","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Winter_Night-_Sapporo_TV_Tower.JPG"],
+ ["오타루 오르골당","Wpcpey","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Otaru_Music_Box_Museum_2014.jpg"],
+ ["치토세 수족관","Totti","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Chitose_river_underwater_observation_1.jpg"]
 ];
 
 /* ---------- 저장 ---------- */
@@ -1030,15 +1134,34 @@ function renderPrep(){
  $('#p-custom').innerHTML=cu.length?cu.map(([id,c])=>`<div class="ck${c.done?' done':''}"><button type="button" class="box" data-act="ccheck" data-id="${esc(id)}" aria-pressed="${!!c.done}" aria-label="${esc(c.text)}"><i>${I('check')}</i></button><div><div class="t">${esc(c.text)}</div><div class="meta">${okM(c.by)?`<span class="by">${av(c.by,'sm')}${esc(nm[c.by])} 추가</span>`:''}<button type="button" class="rm" data-act="cdel" data-id="${esc(id)}">지우기</button></div></div></div>`).join(''):'<p class="muted" style="margin:10px 0 0;font-size:14px">우리끼리 챙길 게 더 있으면 여기 적어.</p>';
 }
 function renderBar(){const b=$('#me-btn');if(me!=null){b.className='me';b.innerHTML=av(me)+`<span>${esc(names()[me])}</span>`}else{b.className='me empty';b.textContent='나는 누구?'}}
-function renderAll(){renderBar();renderHome();renderPlan();renderVote();renderMoney();renderPrep()}
+function renderAll(){renderBar();renderHome();renderPlan();renderVote();renderFun();renderMoney();renderPrep()}
+
+/* ---------- 놀거리 ---------- */
+let funArea='전체',funSort=false;
+const likes=id=>{const w=new Set();for(const v of Object.values(D.votes))if(v&&v.poll==='act-'+id&&okM(v.m))w.add(v.m);return [...w].sort((a,b)=>a-b)};
+function renderFun(){
+ const nm=names(),L=Object.fromEntries(ACTS.map(a=>[a.id,likes(a.id)]));
+ $('#fun-bar').innerHTML=['전체',...ACT_AREAS].map(x=>`<button type="button" class="fchip" data-act="farea" data-k="${esc(x)}" aria-pressed="${funArea===x}">${esc(x)}</button>`).join('')+`<button type="button" class="fchip sort" data-act="fsort" aria-pressed="${funSort}">♥ 많은 순</button>`;
+ const top=ACTS.filter(a=>L[a.id].length).sort((a,b)=>L[b.id].length-L[a.id].length).slice(0,3);
+ $('#fun-top').innerHTML=top.length?`<div class="ftop">♥ 지금 인기: ${top.map(a=>`<button type="button" data-act="jump" data-t="fun-${a.id}">${esc(a.n)} ${L[a.id].length}</button>`).join(' · ')}</div>`:'';
+ let list=ACTS.filter(a=>funArea==='전체'||a.area===funArea);
+ if(funSort)list=list.map((a,i)=>[a,i]).sort((x,y)=>L[y[0].id].length-L[x[0].id].length||x[1]-y[1]).map(x=>x[0]);
+ const mx=Math.max(0,...ACTS.map(a=>L[a.id].length));
+ $('#fun-list').innerHTML=list.length?list.map(a=>{const w=L[a.id],mine=me!=null&&w.includes(me);
+  return `<article class="fcard" id="fun-${a.id}"><div class="im">${optIm(a,1)}<span class="ar">${esc(a.area)}</span>${w.length&&w.length===mx?'<span class="hot">♥ 인기</span>':''}<span class="nm">${esc(a.n)}</span><a class="mp" href="${MAP(a.q)}" target="_blank" rel="noopener" aria-label="${esc(a.n)} 지도">${I('pin')}</a></div>
+  <div class="b"><span class="fw">${I('clock')}${esc(a.when)}</span><p class="mt">${esc(a.m)}</p>${a.d.map(x=>`<p class="d">${esc(x)}</p>`).join('')}${a.link?`<a class="plink" href="${a.link[1]}" target="_blank" rel="noopener">${esc(a.link[0])}${I('chev')}</a>`:''}</div>
+  <div class="ft"><div class="vrow"><span class="voters">${w.length?w.map(i=>av(i,'sm')).join(''):'<span class="none">아직 아무도</span>'}</span><span class="vc">♥ ${w.length}</span></div><button type="button" class="lkb" data-act="like" data-id="${a.id}" aria-pressed="${mine}"><span class="hv">${mine?'♥':'♡'}</span>${mine?'나도 가고 싶어!':'가고 싶어'}</button></div></article>`}).join(''):'<p class="fempty">이 지역 후보는 아직 없어.</p>';
+}
+function renderCredits(){const h=CREDITS.map(x=>`<li>${esc(x[0])}: <a href="${x[3]}" target="_blank" rel="noopener">${esc(x[1])}</a>, ${esc(x[2])}</li>`).join('');document.querySelectorAll('.credit-list').forEach(u=>u.innerHTML=h)}
+async function doLike(id){const k='act-'+id+'~'+me;if(D.votes[k])await del('votes',k);else await put('votes',k,{poll:'act-'+id,opt:'like',m:me,at:Date.now()})}
 
 /* ---------- 화면 이동 ---------- */
 let pending=null;
 function route(){
  const h=location.hash.slice(1);let v='home';
  if(/^day-[1-6]$/.test(h)){v='plan';curDay=+h.slice(4)}
- else if(['plan','vote','money','prep'].includes(h)){v=h;if(h==='plan')curDay=tripDay()||curDay}
- for(const s of ['home','plan','vote','money','prep'])$('#v-'+s).hidden=s!==v;
+ else if(['plan','vote','fun','money','prep'].includes(h)){v=h;if(h==='plan')curDay=tripDay()||curDay}
+ for(const s of ['home','plan','vote','fun','money','prep'])$('#v-'+s).hidden=s!==v;
  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='plan'){renderPlan();const c=$('#daychips a[aria-current=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
  if(v==='vote'&&pending){const el=document.getElementById('poll-'+pending);pending=null;if(el){el.scrollIntoView({block:'start'});return}}
@@ -1078,6 +1201,9 @@ document.addEventListener('click',async e=>{
  if(a==='sayx'){$('#say').hidden=true;return}
  if(a==='slide'){const el=document.getElementById(b.dataset.t);if(el)slide(el,+b.dataset.d);return}
  if(a==='var'){planVar[curDay]=b.dataset.k;renderPlan();return}
+ if(a==='farea'){funArea=b.dataset.k;renderFun();return}
+ if(a==='fsort'){funSort=!funSort;renderFun();return}
+ if(a==='like'){const id=b.dataset.id;if(me==null){openSheet(()=>doLike(id));return}doLike(id);return}
  if(a==='vote'){const p=b.dataset.p,o=b.dataset.o;if(me==null){openSheet(()=>doVote(p,o));return}doVote(p,o);return}
  if(a==='pick'){const p=b.dataset.p,o=b.dataset.o;if(pick(p)===o)await del('picks',p);else await put('picks',p,{opt:o,by:me,at:Date.now()});return}
  if(a==='check'){const id=b.dataset.id,c=D.checks[id];if(c&&c.done)await del('checks',id);else await put('checks',id,{done:true,by:me,at:Date.now()});return}
@@ -1137,7 +1263,7 @@ async function startFb(cfg){
 function startLocal(why){mode='local';loadLocal();setStat('warn','이 폰에만 저장');
  $('#h-local-t').innerHTML=why==='noconfig'?'<b>아직 Firebase 연결 전</b>config.js에 Firebase 설정을 넣으면 다 같이 저장돼. 지금은 입력한 내용이 이 폰에만 남아.':'<b>서버에 연결하지 못했어</b>인터넷이 되면 새로고침해 줘. 지금 입력한 내용은 이 폰에만 남아.';
  $('#h-local').hidden=false;renderAll()}
-renderTools();loadLocal();route();renderAll();wxFetch();addEventListener('online',wxFetch);
+renderTools();renderCredits();loadLocal();route();renderAll();wxFetch();addEventListener('online',wxFetch);
 const cfg=window.HSD_FIREBASE;
 if(cfg&&typeof cfg.apiKey==='string'&&cfg.apiKey&&!/여기에/.test(cfg.apiKey)&&cfg.projectId)startFb(cfg);else startLocal('noconfig');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
