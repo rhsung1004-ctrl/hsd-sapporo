@@ -8,21 +8,23 @@
 #meta{white-space:pre-wrap;padding:10px;font-size:11px;color:#9cf}</style></head><body>
 <div id="out"></div><div id="fin"></div><div id="meta"></div>
 <script>
+const Q=[];let busy=false;function load(img,src){Q.push([img,src,0]);pump()}
+function pump(){if(busy||!Q.length)return;busy=true;const it=Q.shift();const [img,src,n]=it;img.onload=()=>{busy=false;setTimeout(pump,250)};img.onerror=()=>{busy=false;if(n<3){it[2]=n+1;setTimeout(()=>{Q.push(it);pump()},1500*(n+1))}else{img.alt='FAIL';pump()}};img.src=src+(n?'&r='+n:'')}
 const P=new URLSearchParams(location.search),A='https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&origin=*&';
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()};
 async function pick(){const qs=P.get('q').split('|');const meta=[];
  for(let i=0;i<qs.length;i++){const r=document.createElement('div');r.className='row';r.innerHTML='<div class="lab">'+i+' '+qs[i]+'</div>';out.appendChild(r);
-  try{const j=await (await fetch(A+'action=query&generator=search&gsrnamespace=6&gsrlimit='+(P.get('n')||8)+'&gsrsearch='+encodeURIComponent(qs[i]+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=400&iiextmetadatafilter=Artist|LicenseShortName')).json();
+  try{const j=await (await fetch(A+'action=query&generator=search&gsrnamespace=6&gsrlimit='+(P.get('n')||8)+'&gsrsearch='+encodeURIComponent(qs[i]+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=330&iiextmetadatafilter=Artist|LicenseShortName')).json();
    const ps=(j.query&&j.query.pages||[]).sort((a,b)=>a.index-b.index);
-   ps.forEach((p,k)=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii)return;const t=document.createElement('div');t.className='t';t.innerHTML='<img src="'+ii.thumburl+'"><span>'+i+'.'+k+'</span>';r.appendChild(t);
+   ps.forEach((p,k)=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii)return;const t=document.createElement('div');t.className='t';t.innerHTML='<img><span>'+i+'.'+k+'</span>';r.appendChild(t);load(t.firstChild,ii.thumburl);
     meta.push(i+'.'+k+' | '+p.title+' | '+(ii.extmetadata.LicenseShortName||{}).value)})}catch(e){r.innerHTML+=' ERR'}}
  document.getElementById('meta').textContent=meta.join('\n')}
 async function fin(){const fs=P.get('f').split('|');const meta=[];
  const box=document.getElementById('fin');
  for(let i=0;i<fs.length;i++){const [t,pos]=fs[i].split('~');const c=document.createElement('div');c.className='c';box.appendChild(c);
-  const j=await (await fetch(A+'action=query&titles='+encodeURIComponent(t)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl')).json();
+  const j=await (await fetch(A+'action=query&titles='+encodeURIComponent(t)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl')).json();
   const p=j.query.pages[0],ii=p.imageinfo&&p.imageinfo[0];if(!ii){c.innerHTML='<span>'+i+' MISSING</span>';continue}
-  c.innerHTML='<img src="'+ii.thumburl+'" style="object-position:'+(pos||'50% 50%')+'"><span>'+i+'</span>';
+  c.innerHTML='<img style="object-position:'+(pos||'50% 50%')+'"><span>'+i+'</span>';load(c.firstChild,ii.thumburl);
   const m=ii.extmetadata;meta.push(i+'\t'+p.title+'\t'+strip((m.Artist||{}).value)+'\t'+((m.LicenseShortName||{}).value||'')+'\t'+((m.LicenseUrl||{}).value||'')+'\t'+ii.descriptionurl)}
  document.getElementById('meta').textContent=meta.join('\n')}
 (P.get('f')?fin:pick)();
