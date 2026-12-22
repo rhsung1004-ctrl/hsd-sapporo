@@ -1112,6 +1112,14 @@ function sweep(){if(swept||mode!=='fb'||!fs)return;swept=true;const rm=(c,id)=>f
  for(const[id,v]of Object.entries(D.votes))if(v&&RETIRED.includes(v.poll))rm('votes',id);
  for(const id of RETIRED)if(D.picks[id])rm('picks',id);
  for(const id of RETIRED_CK)if(D.checks[id])rm('checks',id)}
+/* 투표 초기화 (2026-12-22 21시 기준 이전 표·확정만 지움, 지우기 전에 settings에 백업) */
+const VOTE_RESET=1797940868200;let resetDone=false;
+function resetVotes(){if(resetDone||mode!=='fb'||!fs)return;resetDone=true;
+ const old=c=>Object.entries(D[c]).filter(([,v])=>!(v&&typeof v.at==='number'&&v.at>VOTE_RESET));
+ const ov=old('votes'),op=old('picks');if(!ov.length&&!op.length)return;
+ const go=()=>{for(const[id]of ov)fs.deleteDoc(fs.doc('votes',id)).catch(()=>{});for(const[id]of op)fs.deleteDoc(fs.doc('picks',id)).catch(()=>{})};
+ if(D.settings['vote-backup'])return go();
+ fs.setDoc(fs.doc('settings','vote-backup'),{at:Date.now(),votes:JSON.stringify(Object.fromEntries(ov)),picks:JSON.stringify(Object.fromEntries(op))}).then(go).catch(()=>{resetDone=false})}
 async function startFb(cfg){
  try{
   const base='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
@@ -1122,7 +1130,7 @@ async function startFb(cfg){
   mode='fb';for(const k of COLS)D[k]={};$('#h-local').hidden=true;
   const got=new Set();netStat();
   const t=setTimeout(()=>{if(!fbReady&&navigator.onLine)setStat('warn','연결이 느려요')},10000);
-  for(const col of COLS)F.onSnapshot(F.collection(fdb,'trips',TRIP,col),{includeMetadataChanges:true},s=>{const o={};for(const d of s.docs){const v=d.data();if(v)o[d.id]=v}D[col]=o;if(!s.metadata.fromCache)got.add(col);if(!fbReady&&got.size===COLS.length){fbReady=true;clearTimeout(t)}if(fbReady)sweep();netStat();renderAll()},er=>{clearTimeout(t);setStat('warn',er&&er.code==='permission-denied'?'Firebase 규칙 확인 필요':'불러오기 실패')});
+  for(const col of COLS)F.onSnapshot(F.collection(fdb,'trips',TRIP,col),{includeMetadataChanges:true},s=>{const o={};for(const d of s.docs){const v=d.data();if(v)o[d.id]=v}D[col]=o;if(!s.metadata.fromCache)got.add(col);if(!fbReady&&got.size===COLS.length){fbReady=true;clearTimeout(t)}if(fbReady){sweep();resetVotes()}netStat();renderAll()},er=>{clearTimeout(t);setStat('warn',er&&er.code==='permission-denied'?'Firebase 규칙 확인 필요':'불러오기 실패')});
   renderAll();
  }catch(x){startLocal('error')}
 }
